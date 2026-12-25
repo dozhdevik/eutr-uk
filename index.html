@@ -1321,7 +1321,7 @@
         <span>EUTR (ПАО «ЕвроТранс»)</span>
       </div>
       <div class="ticker-stat">
-        IPO: <strong>250.00 ₽</strong><sub class="ref"><a href="#ref-1" title="Финам: Итоги IPO ПАО «ЕвроТранс»">[1]</a></sub> &nbsp;➔&nbsp; MOEX: <span id="moex-top-price">~5.55 ₽ (-97.78%)</span><sub class="ref"><a href="#ref-9" title="Московская биржа: карточка EUTR">[9]</a></sub>
+        IPO: <strong>250.00 ₽</strong><sub class="ref"><a href="#ref-1" title="Финам: Итоги IPO ПАО «ЕвроТранс»">[1]</a></sub> &nbsp;➔&nbsp; MOEX: <span id="moex-top-price">~2.00 ₽ (-99.20%)</span><sub class="ref"><a href="#ref-9" title="Московская биржа: карточка EUTR">[9]</a></sub>
       </div>
       <div class="ticker-stat">
         Чистый долг (1П26): <strong>77,1 млрд ₽</strong><sub class="ref"><a href="#ref-2" title="Разбор отчётности за 1П 2026">[2]</a></sub>
@@ -1345,8 +1345,8 @@
       <div>
         <div class="moex-live-pill" id="moex-live-pill">
           <span class="live-dot"></span>
-          <span>MOEX (EUTR): <strong id="moex-hero-price">~5.55 ₽</strong></span>
-          <span>• Просадка от IPO (250 ₽): <span class="drawdown-val" id="moex-hero-drawdown">-97.78%</span></span>
+          <span>MOEX (EUTR): <strong id="moex-hero-price">~2.00 ₽</strong></span>
+          <span>• Просадка от IPO (250 ₽): <span class="drawdown-val" id="moex-hero-drawdown">-99.20%</span></span>
           <span class="moex-source-tag" id="moex-status-tag">обновление…</span>
         </div>
       </div>
@@ -1429,25 +1429,25 @@
 
       <div class="calc-result">
         <div style="font-size: 0.9rem; color: #88889a; text-transform: uppercase; letter-spacing: 1px;">Твой бумажный убыток (от цены IPO / номинала):</div>
-        <div class="calc-loss-sum" id="loss-sum">-244 450 ₽</div>
-        <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;" id="calc-price-note">Учтена рыночная цена на Мосбирже: 5.55 ₽ (-97.78% от 250 ₽)</div>
+        <div class="calc-loss-sum" id="loss-sum">-248 000 ₽</div>
+        <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;" id="calc-price-note">Учтена рыночная цена на Мосбирже: 2.00 ₽ (-99.20% от 250 ₽)</div>
         <div style="color: #ff9d2e; font-weight: 600; font-size: 0.95rem;" id="loss-rank">Звание: Заслуженный хомяк 1-й статьи Смартлаба</div>
 
         <div class="loss-equivalents">
           <div class="loss-item">
-            <div class="val" id="eq-hotdogs">977 шт.</div>
+            <div class="val" id="eq-hotdogs">992 шт.</div>
             <div class="desc">Френч-догов на АЗС «Трасса» по 250 ₽</div>
           </div>
           <div class="loss-item">
-            <div class="val" id="eq-fuel">4 074 л.</div>
+            <div class="val" id="eq-fuel">4 133 л.</div>
             <div class="desc">Бензина АИ-95 (хватило бы до Владивостока)</div>
           </div>
           <div class="loss-item">
-            <div class="val" id="eq-bananas">1 629 кг</div>
+            <div class="val" id="eq-bananas">1 653 кг</div>
             <div class="desc">Подмосковных бананов от ЕвроТранса (по 150 ₽/кг)</div>
           </div>
           <div class="loss-item">
-            <div class="val" id="eq-therapy">48 сессий</div>
+            <div class="val" id="eq-therapy">49 сессий</div>
             <div class="desc">У психотерапевта по принятию дефолта</div>
           </div>
         </div>
@@ -1950,7 +1950,7 @@
     const IPO_PRICE = 250;
     // Если не настраиваешь Worker Route (eutr.uk/api/price*), вставь сюда URL вида https://eutr-price.<твой-ник>.workers.dev
     const PRICE_API_URL = '/api/price';
-    let currentSharePrice = 5.55;
+    let currentSharePrice = 2;
     let moexUpdateSource = 'ориентир';
 
     function applyMoexPriceUI(price, isLive, timeLabel) {
