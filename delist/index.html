@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>До делистинга ЕвроТранса (EUTR) — 30 декабря 2026</title>
+  <meta name="description" content="Обратный отсчёт до делистинга ПАО «ЕвроТранс» (EUTR) — 30 декабря 2026 года." />
+  <meta name="theme-color" content="#050507" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="До делистинга ЕвроТранса (EUTR)" />
+  <meta property="og:description" content="Обратный отсчёт до 30 декабря 2026 года." />
+  <meta property="og:image" content="https://eutr.uk/og-image.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="120x120" href="../favicon120.png" />
+  <style>
+    :root {
+      --bg: #050507;
+      --text: #f5f5f7;
+      --muted: rgba(245, 245, 247, 0.62);
+      --accent: #ff9c38;
+      --border: rgba(255, 255, 255, 0.12);
+      --card: rgba(10, 10, 14, 0.56);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #1a120a 0%, #070607 52%, #000000 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #logo3d {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      touch-action: none;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.62) 100%);
+    }
+
+    .back {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(10, 10, 14, 0.58);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .back:hover {
+      border-color: rgba(255, 156, 56, 0.55);
+      background: rgba(20, 16, 12, 0.78);
+      transform: translateY(-1px);
+    }
+
+    .sound-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(10, 10, 14, 0.58);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s, color 0.2s;
+    }
+
+    .sound-btn:hover {
+      border-color: rgba(255, 156, 56, 0.55);
+      background: rgba(20, 16, 12, 0.78);
+      transform: translateY(-1px);
+    }
+
+    .sound-btn.active {
+      border-color: rgba(255, 156, 56, 0.55);
+      color: var(--accent);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(24px, 4.2vw, 42px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.9), 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 128px));
+      gap: clamp(8px, 2vw, 18px);
+      align-items: stretch;
+    }
+
+    .unit {
+      padding: clamp(12px, 2.2vw, 22px) clamp(8px, 1.4vw, 16px);
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .num {
+      display: block;
+      font-size: clamp(32px, 6.2vw, 66px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.75);
+    }
+
+    .lbl {
+      display: block;
+      margin-top: 8px;
+      font-size: clamp(10px, 1.3vw, 12px);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .done {
+      display: none;
+      padding: 18px 28px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid rgba(255, 79, 79, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: clamp(24px, 5vw, 48px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff6b6b;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .date {
+      margin-top: 20px;
+      font-size: clamp(13px, 1.6vw, 15px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(245, 245, 247, 0.74);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+    }
+
+    .session {
+      margin-top: 16px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: rgba(10, 10, 14, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .session-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .session-time {
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .session-time.closed {
+      color: #ff6b6b;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      pointer-events: none;
+      white-space: nowrap;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: rgba(245, 245, 247, 0.42);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    @media (max-width: 480px) {
+      .timer {
+        grid-template-columns: repeat(2, minmax(112px, 1fr));
+      }
+      .back {
+        top: 12px;
+        left: 12px;
+      }
+      .sound-btn {
+        top: 12px;
+        right: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="logo3d" aria-label="3D-логотип ДЕЛИСТ"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <a class="back" href="../">← eutr.uk</a>
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Включить или выключить звук тиканья">
+    <span id="soundIcon" aria-hidden="true">🔇</span>
+    <span id="soundLabel">Звук</span>
+  </button>
+
+  <main class="overlay">
+    <h1 id="heading">До делистинга</h1>
+
+    <section class="timer" id="timer" aria-live="polite" aria-label="Обратный отсчёт до делистинга">
+      <div class="unit">
+        <span class="num" id="d">--</span>
+        <span class="lbl" id="dl">дней</span>
+      </div>
+      <div class="unit">
+        <span class="num" id="h">--</span>
+        <span class="lbl" id="hl">часов</span>
+      </div>
+      <div class="unit">
+        <span class="num" id="m">--</span>
+        <span class="lbl" id="ml">минут</span>
+      </div>
+      <div class="unit">
+        <span class="num" id="s">--</span>
+        <span class="lbl" id="sl">секунд</span>
+      </div>
+    </section>
+
+    <div class="done" id="done">ДЕЛИСТИНГ СОСТОЯЛСЯ</div>
+    <p class="date">30 декабря 2026</p>
+
+    <div class="session" aria-live="polite">
+      <span class="session-lbl">До конца торгов в стакане T+1 (25 дек, 23:50 МСК)</span>
+      <span class="session-time" id="sessionTime">-- дн --:--:--</span>
+    </div>
+  </main>
+
+  <div class="hint">Потяните фон, чтобы покрутить • колесо — масштаб</div>
+
+  <script src="./logo3d.js"></script>
+  <script>
+    (function () {
+      const TARGET = new Date('2026-12-30T00:00:00+03:00').getTime();
+      const LAST_SESSION = new Date('2026-12-25T23:50:00+03:00').getTime();
+
+      const elD = document.getElementById('d');
+      const elH = document.getElementById('h');
+      const elM = document.getElementById('m');
+      const elS = document.getElementById('s');
+      const lblD = document.getElementById('dl');
+      const lblH = document.getElementById('hl');
+      const lblM = document.getElementById('ml');
+      const lblS = document.getElementById('sl');
+      const elTimer = document.getElementById('timer');
+      const elDone = document.getElementById('done');
+      const elHeading = document.getElementById('heading');
+      const elSessionTime = document.getElementById('sessionTime');
+
+      function plural(n, one, few, many) {
+        const mod100 = Math.abs(n) % 100;
+        const mod10 = mod100 % 10;
+        if (mod100 > 10 && mod100 < 20) return many;
+        if (mod10 > 1 && mod10 < 5) return few;
+        if (mod10 === 1) return one;
+        return many;
+      }
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function updateSession(now) {
+        const sDiff = LAST_SESSION - now;
+        if (sDiff <= 0) {
+          elSessionTime.textContent = 'Торги на Мосбирже закрыты';
+          elSessionTime.classList.add('closed');
+          return;
+        }
+        const totalSec = Math.floor(sDiff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        elSessionTime.textContent =
+          `${days} ${plural(days, 'день', 'дня', 'дней')} ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      }
+
+      function tick() {
+        const now = Date.now();
+        updateSession(now);
+        const diff = TARGET - now;
+        if (diff <= 0) {
+          elTimer.style.display = 'none';
+          elDone.style.display = 'block';
+          elHeading.textContent = 'ЕвроТранс • 30 декабря 2026';
+          return null;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+
+        elD.textContent = String(days);
+        elH.textContent = pad(hours);
+        elM.textContent = pad(mins);
+        elS.textContent = pad(secs);
+
+        lblD.textContent = plural(days, 'день', 'дня', 'дней');
+        lblH.textContent = plural(hours, 'час', 'часа', 'часов');
+        lblM.textContent = plural(mins, 'минута', 'минуты', 'минут');
+        lblS.textContent = plural(secs, 'секунда', 'секунды', 'секунд');
+        return { secs, diff };
+      }
+
+      // Точный тик из clock_tick/make_clock.py через Web Audio API (0 КБ загрузки)
+      const soundBtn = document.getElementById('soundBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+
+      let audioCtx = null;
+      let tickNormalBuf = null;
+      let tickAccentBuf = null;
+      let soundEnabled = false;
+      let userMuted = false;
+
+      function createTickBuffer(ctx, freq, lengthMs, volume) {
+        const sr = ctx.sampleRate;
+        const numSamples = Math.floor(sr * lengthMs / 1000);
+        const buf = ctx.createBuffer(1, numSamples, sr);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < numSamples; i++) {
+          const t = i / sr;
+          data[i] = volume * Math.exp(-t * 180) * Math.sin(2 * Math.PI * freq * t);
+        }
+        return buf;
+      }
+
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) {
+          audioCtx = new AC();
+          tickNormalBuf = createTickBuffer(audioCtx, 1000, 20, 0.6);
+          tickAccentBuf = createTickBuffer(audioCtx, 1500, 30, 0.8);
+        }
+        return audioCtx;
+      }
+
+      function updateSoundUI() {
+        soundBtn.classList.toggle('active', soundEnabled);
+        soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = soundEnabled ? 'Звук вкл' : 'Звук';
+      }
+
+      function playTick(isAccent) {
+        if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+        const src = audioCtx.createBufferSource();
+        src.buffer = isAccent ? tickAccentBuf : tickNormalBuf;
+        src.connect(audioCtx.destination);
+        src.start();
+      }
+
+      function enableSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const finish = () => {
+          soundEnabled = ctx.state === 'running';
+          updateSoundUI();
+        };
+        if (ctx.state === 'suspended') {
+          ctx.resume().then(finish).catch(finish);
+        } else {
+          finish();
+        }
+      }
+
+      function disableSound() {
+        soundEnabled = false;
+        userMuted = true;
+        updateSoundUI();
+      }
+
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (soundEnabled) {
+          disableSound();
+        } else {
+          userMuted = false;
+          enableSound();
+        }
+      });
+
+      function onFirstGesture(e) {
+        if (e.target.closest && e.target.closest('#soundBtn')) return;
+        if (!userMuted && !soundEnabled) enableSound();
+        window.removeEventListener('pointerdown', onFirstGesture);
+        window.removeEventListener('keydown', onFirstGesture);
+      }
+
+      window.addEventListener('pointerdown', onFirstGesture);
+      window.addEventListener('keydown', onFirstGesture);
+
+      // Пробуем включиться сразу (сработает, если браузер уже разрешил звук на домене)
+      enableSound();
+
+      // Синхронизируем таймер и тики ровно с границей секунды системных часов
+      let loopTimer = null;
+      function scheduleNext() {
+        const now = Date.now();
+        const delay = 1000 - (now % 1000);
+        loopTimer = setTimeout(() => {
+          const state = tick();
+          if (state) {
+            playTick(state.secs === 0);
+            scheduleNext();
+          } else {
+            // Финальный акцент в момент делистинга
+            playTick(true);
+            clearTimeout(loopTimer);
+          }
+        }, delay);
+      }
+
+      if (tick()) {
+        scheduleNext();
+      }
+
+      try {
+        const canvas = document.getElementById('logo3d');
+        window.mountDelistLogo(canvas, {
+          text: 'ДЕЛИСТ',
+          orientations: [false, false, false, false, false, false],
+          ortho: false,
+          autoRotate: true,
+          view: 1,
+          metalness: 0.5,
+          roughness: 1.0,
+          exposure: 0.2,
+        });
+      } catch (err) {
+        console.error('3D logo init failed:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

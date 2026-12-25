@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сотри Купон • НеоТранс (NEOT) — сатирический рогалик</title>
+<meta name="description" content="Сатирический симулятор скретч-купонов НеоТранс: собери 1000 ₽ раньше 10 дефолтов, переживи ФНС и переиграй Совет Олегычей.">
+<meta name="theme-color" content="#11192b">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+<link rel="apple-touch-icon" sizes="120x120" href="../favicon120.png">
+<style>
+:root{
+  --bg:#0d1424;
+  --panel:#17233b;
+  --panel2:#1f2f4e;
+  --border:#2c4066;
+  --gold:#ffcf4c;
+  --gold2:#ffe58f;
+  --mint:#58e6b4;
+  --red:#ff5c6c;
+  --blue:#7ec8ff;
+  --text:#f3f6ff;
+  --muted:#9ab0d6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:var(--text);
+  background:radial-gradient(circle at 20% 0%,#1d2e4f 0,#0d1424 65%);
+  font:500 15px/1.4 'Trebuchet MS',system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1180px,96%);margin:14px auto 36px}
+header{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;background:var(--panel);border:2px solid var(--border);
+  border-radius:16px;box-shadow:0 8px 24px #050a1480;margin-bottom:14px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{
+  margin:0;font-family:Impact,'Arial Black',sans-serif;
+  font-size:clamp(20px,3.2vw,32px);letter-spacing:.03em;text-transform:uppercase;
+  color:var(--gold);text-shadow:0 3px #070c17;
+}
+.badge{
+  background:#26395e;border:1px solid #3f5b91;color:var(--blue);
+  padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;
+}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{
+  font:inherit;font-weight:700;cursor:pointer;border:2px solid #09101f;
+  border-radius:11px;padding:8px 13px;background:var(--gold);color:#121b2e;
+  box-shadow:inset 0 2px #ffffff70,0 3px #070d18;transition:transform .1s,filter .15s;
+  touch-action:manipulation;
+}
+button:hover:enabled{filter:brightness(1.08);transform:translateY(-1px)}
+button:active:enabled{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.3)}
+.btn-sec{background:#2a3e63;color:var(--text);border-color:#101a2e}
+.btn-mint{background:var(--mint);color:#0e221b}
+.btn-red{background:var(--red);color:#fff}
+
+.grid{display:grid;grid-template-columns:1fr 330px;gap:14px;align-items:start}
+@media(max-width:940px){.grid{grid-template-columns:1fr}}
+
+.card-box{
+  background:var(--panel);border:2px solid var(--border);border-radius:16px;
+  padding:14px;box-shadow:0 8px 24px #050a1466;
+}
+.hud{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;
+}
+@media(max-width:640px){.hud{grid-template-columns:repeat(2,1fr)}}
+.stat{
+  background:var(--panel2);border:1px solid var(--border);border-radius:12px;
+  padding:10px 12px;
+}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat b{font-size:20px;display:block;margin-top:2px}
+.stat.cash b{color:var(--mint)}
+.stat.def b{color:var(--red)}
+.stat.round b{color:var(--gold)}
+.stat.tax b{color:var(--blue)}
+
+.bar-wrap{height:8px;background:#0e1729;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;transition:width .25s}
+
+.dealer-bar{
+  display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#1a2844,#223458);
+  border:2px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:14px;
+}
+.dealer-avatar{width:68px;height:68px;flex:none;border-radius:12px;background:#0f182a;border:2px solid #354c78;overflow:hidden}
+.dealer-info{flex:1;min-width:0}
+.dealer-name{font-weight:800;color:var(--gold2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dealer-quote{color:#dce7ff;font-size:14px;margin-top:3px}
+.dealer-def{font-size:13px;color:var(--red);font-weight:700;margin-top:4px}
+
+.coupons-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;
+}
+@media(max-width:680px){.coupons-row{grid-template-columns:1fr}}
+
+.coupon{
+  position:relative;background:#1c2b47;border:2px solid #374f7d;border-radius:14px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s;
+}
+.coupon.targeted{border-color:var(--gold);box-shadow:0 0 0 2px #ffcf4c55}
+.coupon.revealed-border{border-color:var(--blue)}
+.coupon.done{opacity:.85}
+.coupon-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.coupon-tag{
+  padding:2px 7px;border-radius:6px;font-weight:700;font-size:11px;
+  background:#273b61;color:var(--gold2);
+}
+.scratch-stage{
+  position:relative;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;
+  background:#111b30;border:2px dashed #3b5380;user-select:none;
+}
+.prize-under{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:8px;
+}
+.prize-icon{font-size:30px;line-height:1.1}
+.prize-title{font-weight:800;font-size:15px;margin-top:4px}
+.prize-sub{font-size:12px;color:var(--muted);margin-top:2px}
+canvas.scratch-cv{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  touch-action:none;cursor:crosshair;
+}
+.coupon-actions{display:flex;gap:6px}
+.coupon-actions button{flex:1;padding:6px 8px;font-size:12px}
+
+.hand-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.hand-head h2,.side h2{margin:0;font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--gold2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+.tcard{
+  background:var(--panel2);border:2px solid #324973;border-radius:11px;padding:9px;
+  display:flex;flex-direction:column;gap:5px;cursor:pointer;text-align:left;
+  color:var(--text);box-shadow:none;
+}
+.tcard:hover:enabled{border-color:var(--gold)}
+.tcard.active{border-color:var(--mint);background:#1b3847;box-shadow:0 0 0 2px #58e6b444}
+.tcard b{font-size:13px;color:var(--gold2)}
+.tcard span{font-size:12px;color:#c7d6f2;font-weight:400;line-height:1.25}
+
+.side{display:flex;flex-direction:column;gap:12px}
+.inv-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:9px 11px;
+}
+.inv-item p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.inv-item button{padding:6px 10px;font-size:12px;white-space:nowrap}
+
+.holds-list,.log-list{
+  max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;font-size:13px;
+}
+.log-entry{
+  padding:6px 8px;background:#111a2d;border-radius:8px;border-left:3px solid #3b5585;
+}
+.log-entry.good{border-left-color:var(--mint)}
+.log-entry.bad{border-left-color:var(--red)}
+.log-entry.warn{border-left-color:var(--gold)}
+
+.rules-mini{font-size:12px;color:var(--muted);line-height:1.45}
+.rules-mini b{color:var(--text)}
+
+dialog{
+  background:var(--panel);color:var(--text);border:2px solid var(--gold);
+  border-radius:18px;padding:22px;max-width:min(480px,92vw);box-shadow:0 20px 50px #000c;
+}
+dialog::backdrop{background:#060a14cc}
+dialog h2{margin:0 0 10px;color:var(--gold)}
+.tax-table{
+  width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;
+}
+.tax-table td{padding:5px 0;border-bottom:1px solid #2b3f66}
+.tax-table td:last-child{text-align:right;font-weight:700}
+.disclaimer{
+  text-align:center;font-size:12px;color:var(--muted);margin-top:18px;padding-top:12px;
+  border-top:1px solid var(--border);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>🪙 Сотри Купон</h1>
+      <span class="badge">НеоТранс (NEOT)</span>
+    </div>
+    <div class="hdr-right">
+      <a href="../" class="badge" style="color:#ffe58f">← На главную</a>
+      <button id="btnSound" class="btn-sec" title="Звук">🔊 Звук</button>
+      <button id="btnNew" class="btn-sec">🔄 Новая игра</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div class="hud">
+        <div class="stat cash">
+          <small>Касса (цель 1000 ₽)</small>
+          <b id="uiCash">0 ₽</b>
+          <div class="bar-wrap"><div id="barCash" class="bar-fill" style="width:0%;background:var(--mint)"></div></div>
+        </div>
+        <div class="stat def">
+          <small>Дефолты (лимит 10)</small>
+          <b id="uiDef">0 / 10</b>
+          <div class="bar-wrap"><div id="barDef" class="bar-fill" style="width:0%;background:var(--red)"></div></div>
+        </div>
+        <div class="stat round">
+          <small>Раунд • Риск дефолта</small>
+          <b id="uiRound">1 • 6%</b>
+          <div class="bar-wrap"><div id="barRound" class="bar-fill" style="width:10%;background:var(--gold)"></div></div>
+        </div>
+        <div class="stat tax">
+          <small>До ФНС • Ставка НДФЛ</small>
+          <b id="uiTax">9 раунд • 15%</b>
+          <div class="bar-wrap"><div id="barTax" class="bar-fill" style="width:10%;background:var(--blue)"></div></div>
+        </div>
+      </div>
+
+      <div class="dealer-bar">
+        <div class="dealer-avatar" id="dealerSvg"></div>
+        <div class="dealer-info">
+          <div class="dealer-name">
+            <span>Совет Олегычей</span>
+            <span class="badge" id="phaseBadge">Раунды 1–10: Разогрев</span>
+          </div>
+          <div class="dealer-quote" id="dealerQuote">«Стирай монеткой, брат. Пока платим как часы!»</div>
+          <div class="dealer-def" id="dealerStatus">Олегычи вступят в игру с 11-го раунда</div>
+        </div>
+      </div>
+
+      <div class="card-box" style="margin-bottom:14px">
+        <div class="hand-head">
+          <h2>🎟 Купоны на столе (раунд <span id="tblRound">1</span>)</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="pickHint" style="font-size:12px;color:var(--gold2)">Сотри минимум 1 купон</span>
+            <button id="btnNext" class="btn-mint" disabled>Следующий раунд →</button>
+          </div>
+        </div>
+        <div class="coupons-row" id="couponsRow"></div>
+      </div>
+
+      <div class="card-box">
+        <div class="hand-head">
+          <h2>🃏 Карты-трюки (<span id="handCount">0</span>/6)</h2>
+          <span id="cardHint" style="font-size:12px;color:var(--muted)">Выбери карту, затем нажми на купон</span>
+        </div>
+        <div class="cards" id="handRow"></div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="card-box">
+        <h2 style="margin-bottom:10px">🎒 Инвентарь и Портфель</h2>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="inv-item">
+            <div>
+              <b>🌭 Хот-дог ×<span id="invHotdog">0</span></b>
+              <p>Съесть: пропуск хода + 2 карты</p>
+            </div>
+            <button id="useHotdog" class="btn-sec" disabled>Съесть</button>
+          </div>
+          <div class="inv-item">
+            <div>
+              <b>🍌 Банан ×<span id="invBanana">0</span></b>
+              <p>−19% баланса → −1 дефолт</p>
+            </div>
+            <button id="useBanana" class="btn-sec" disabled>Снять дефолт</button>
+          </div>
+          <div class="inv-item" style="flex-direction:column;align-items:stretch">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <b>📉 Акции NEOT ×<span id="invStock">0</span></b>
+                <p id="stockInfo">Котировка: 120 ₽ • Сбор: 5%</p>
+              </div>
+              <button id="sellStock" class="btn-sec" disabled>Продать 1</button>
+            </div>
+            <div id="stockDetail" style="font-size:11px;color:var(--blue);margin-top:4px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h2 style="margin-bottom:8px">⏳ Задержанные выплаты (Холд)</h2>
+        <div class="holds-list" id="holdsList">
+          <div style="color:var(--muted);font-size:12px">Пока всё приходит вовремя.</div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h2 style="margin-bottom:8px">📜 Лента событий</h2>
+        <div class="log-list" id="logList"></div>
+      </div>
+
+      <div class="card-box rules-mini">
+        <h2 style="margin-bottom:6px">ℹ️ Памятка</h2>
+        • <b>1% шанс:</b> 350 ₽ (50/50 деньги или оферта).<br>
+        • <b>10, 20, 30... раунд:</b> приходит ФНС.<br>
+        • <b>Налог</b> = (Купоны + Цена акций при выпадении − Бананы − Убыток по акциям × 2) × НДФЛ (15%, далее +5%).<br>
+        • С <b>11-го раунда</b> Олегыч тянет купоны и сам — подсовывай ему дефолты!
+      </div>
+    </aside>
+  </div>
+
+  <p class="disclaimer">
+    Сатирический симулятор-пародия «НеоТранс (NEOT)». Все персонажи, купоны, хот-доги, бананы и «Совет Олегычей» вымышлены. Не является финансовой, налоговой или инвестиционной рекомендацией.
+  </p>
+</div>
+
+<dialog id="modal">
+  <h2 id="mTitle">Уведомление</h2>
+  <div id="mBody"></div>
+  <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px">
+    <button id="mClose">Понятно</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  // Web Audio API synth
+  let audioCtx = null, soundOn = true;
+  function beep(freq, dur = 0.09, type = 'sine', vol = 0.08) {
+    if (!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch {}
+  }
+  const sfx = {
+    scratch: () => beep(rand(220, 380), 0.03, 'triangle', 0.03),
+    cash: () => { beep(523, 0.08, 'triangle', 0.1); setTimeout(() => beep(659, 0.12, 'triangle', 0.1), 70); },
+    bad: () => { beep(160, 0.18, 'sawtooth', 0.1); setTimeout(() => beep(115, 0.24, 'sawtooth', 0.1), 110); },
+    card: () => beep(440, 0.06, 'sine', 0.07),
+    tax: () => { beep(300, 0.12, 'square', 0.07); setTimeout(() => beep(220, 0.25, 'square', 0.07), 120); }
+  };
+
+  const CARD_DEFS = {
+    xray:   { name: '🔍 Проявить купон', desc: 'Показывает содержимое под слоем до выбора.' },
+    x3:     { name: '✖️3 Разгон ×3', desc: 'Выплата ×3 (стакается: ×9, ×27), но дефолт даёт +1 к счётчику за стек!' },
+    div3:   { name: '➗3 Срезать ÷3', desc: 'Режет выплату в 3 раза (стакается) и гасит дефолт.' },
+    spike:  { name: '💣 Подменить дефолт', desc: 'Меняет содержимое купона на Дефолт (ловушка!).' },
+    clean:  { name: '🧹 Снять дефолт', desc: 'Обнуляет купон в безопасные 0 ₽.' },
+    pass:   { name: '👉 Перекинуть Олегычу', desc: 'С 11 раунда заставляет Олегыча стереть этот купон.' }
+  };
+
+  let G = {};
+
+  function initGame() {
+    G = {
+      round: 1,
+      cash: 0,
+      defaults: 0,
+      dealerCash: 0,
+      dealerDefaults: 0,
+      hotdogs: 0,
+      bananas: 0,
+      stocks: [], // { buyPrice, round }
+      holds: [],  // { amount, dueRound }
+      hand: ['xray', 'x3', 'clean'],
+      selectedCardIdx: null,
+      scratchedThisRound: 0,
+      coupons: [],
+      // Tax tracking
+      taxChecks: 0,
+      couponIncome: 0,
+      stockDropValue: 0,
+      bananaSpend: 0,
+      stockLoss: 0,
+      over: false
+    };
+    dealRound();
+    renderAll();
+    log('Игра началась! Цель: 1000 ₽. Лимит: 10 дефолтов.', 'warn');
+  }
+
+  function currentStockPrice(r = G.round) {
+    return Math.max(8, Math.round(120 * Math.pow(0.91, r - 1)));
+  }
+
+  function currentStockFeeRate(r = G.round) {
+    // НДС + брокер + эмитент (без НДФЛ)
+    return Math.min(0.65, 0.04 + (r - 1) * 0.025);
+  }
+
+  function defaultChance(r = G.round) {
+    return Math.min(0.42, 0.05 + (r - 1) * 0.02);
+  }
+
+  function rollCoupon() {
+    const r = G.round;
+    const roll = Math.random();
+    if (roll < 0.01) {
+      return { type: 'jackpot', amount: 350, multCount: 0, divCount: 0, revealed: false, chosen: false, done: false };
+    }
+    if (roll < 0.09) {
+      return { type: 'hotdog', amount: 0, multCount: 0, divCount: 0, revealed: false, chosen: false, done: false };
+    }
+    if (roll < 0.16) {
+      return { type: 'banana', amount: 0, multCount: 0, divCount: 0, revealed: false, chosen: false, done: false };
+    }
+    if (roll < 0.26) {
+      return { type: 'stock', amount: currentStockPrice(r), multCount: 0, divCount: 0, revealed: false, chosen: false, done: false };
+    }
+    const dChance = defaultChance(r);
+    if (roll < 0.26 + dChance) {
+      return { type: 'default', amount: 1, multCount: 0, divCount: 0, revealed: false, chosen: false, done: false };
+    }
+    const offerChance = Math.min(0.18, 0.04 + (r - 1) * 0.01);
+    if (roll < 0.26 + dChance + offerChance) {
+      return { type: 'offer', amount: rand(40, 90), multCount: 0, divCount: 0, revealed: false, chosen: false, done: false };
+    }
+    // Cash payout with degradation over rounds
+    let base = rand(65, 135);
+    let mode = 'full';
+    if (r >= 4 && Math.random() < Math.min(0.55, 0.15 + (r - 4) * 0.04)) {
+      mode = Math.random() < 0.5 ? 'partial' : 'delay';
+    }
+    return {
+      type: 'cash',
+      amount: mode === 'partial' ? Math.round(base * 0.55) : base,
+      delay: mode === 'delay' ? rand(1, 2) : 0,
+      partial: mode === 'partial',
+      multCount: 0,
+      divCount: 0,
+      revealed: false,
+      chosen: false,
+      done: false
+    };
+  }
+
+  function dealRound() {
+    G.scratchedThisRound = 0;
+    G.selectedCardIdx = null;
+    G.coupons = [rollCoupon(), rollCoupon(), rollCoupon()];
+  }
+
+  function addCard(kind) {
+    if (G.hand.length >= 6) return false;
+    const pool = G.round >= 11
+      ? ['xray', 'x3', 'div3', 'spike', 'clean', 'pass']
+      : ['xray', 'x3', 'div3', 'spike', 'clean'];
+    G.hand.push(kind || pick(pool));
+    return true;
+  }
+
+  function scaleVal(amount, c) {
+    return Math.round(amount * Math.pow(3, c.multCount - c.divCount));
+  }
+
+  function defaultCount(c) {
+    return Math.max(0, 1 + c.multCount - c.divCount);
+  }
+
+  function stockLots(c) {
+    const net = c.multCount - c.divCount;
+    return net < 0 ? 0 : Math.pow(3, net);
+  }
+
+  function describeCoupon(c) {
+    if (c.type === 'zero') return { icon: '💨', title: '0 ₽ (обнулён)', sub: 'Безопасная пустышка' };
+    if (c.type === 'jackpot') return { icon: '💎', title: `${scaleVal(c.amount, c)} ₽?`, sub: '1% джекпот: 50/50 деньги или оферта!' };
+    if (c.type === 'hotdog') return { icon: '🌭', title: 'Хот-дог', sub: 'В инвентарь (пропуск + 2 карты)' };
+    if (c.type === 'banana') return { icon: '🍌', title: 'Банан', sub: 'В инвентарь (−19% кассы → −1 дефолт)' };
+    if (c.type === 'stock') {
+      const lots = stockLots(c);
+      return lots > 0
+        ? { icon: '📉', title: `${lots} лот(а/ов) NEOT`, sub: `Цена при выпадении: ${c.amount} ₽ × ${lots}` }
+        : { icon: '📉', title: '0 лотов NEOT', sub: 'Срезано ниже 1 лота (÷3)' };
+    }
+    if (c.type === 'default') {
+      const n = defaultCount(c);
+      return { icon: '💀', title: n ? `ДЕФОЛТ (+${n})` : 'Смягчённый сбой', sub: n ? 'Удар по счёту дефолтов' : 'Срезан картой ÷3!' };
+    }
+    if (c.type === 'offer') {
+      const val = scaleVal(c.amount, c);
+      return { icon: '📜', title: `ОФЕРТА −${val} ₽`, sub: 'Принудительный вычет' };
+    }
+    const val = scaleVal(c.amount, c);
+    if (c.delay) return { icon: '⏳', title: `+${val} ₽ (холд ${c.delay} р.)`, sub: 'Придёт с задержкой' };
+    if (c.partial) return { icon: '💸', title: `+${val} ₽ (урезано)`, sub: 'Неполное погашение' };
+    return { icon: '💵', title: `+${val} ₽`, sub: 'Чистая купонная выплата' };
+  }
+
+  function applyCardToCoupon(idx) {
+    if (G.over || G.selectedCardIdx === null) return;
+    const c = G.coupons[idx];
+    if (c.done || c.chosen) return;
+    const card = G.hand[G.selectedCardIdx];
+    if (card === 'pass' && G.round < 11) {
+      log('Олегычи вступят в игру только с 11-го раунда!', 'warn');
+      return;
+    }
+
+    sfx.card();
+    G.hand.splice(G.selectedCardIdx, 1);
+    G.selectedCardIdx = null;
+
+    if (card === 'xray') {
+      c.revealed = true;
+      log(`Купон #${idx + 1} проявлен: ${describeCoupon(c).title}`, 'warn');
+    } else if (card === 'x3') {
+      c.multCount++;
+      const net = c.multCount - c.divCount;
+      log(`На купон #${idx + 1} применён Разгон ×3 (итог: ${net >= 0 ? '×' + Math.pow(3, net) : '÷' + Math.pow(3, -net)})!`, 'warn');
+    } else if (card === 'div3') {
+      c.divCount++;
+      const net = c.multCount - c.divCount;
+      log(`Купон #${idx + 1} срезан ÷3 (итог: ${net >= 0 ? '×' + Math.pow(3, net) : '÷' + Math.pow(3, -net)}).`, 'good');
+    } else if (card === 'spike') {
+      c.type = 'default'; c.amount = 1; c.delay = 0; c.partial = false;
+      log(`В купон #${idx + 1} подменена выплата на ДЕФОЛТ!`, 'warn');
+    } else if (card === 'clean') {
+      c.type = 'zero'; c.amount = 0; c.multCount = 0; c.divCount = 0;
+      log(`Купон #${idx + 1} очищен в 0 ₽.`, 'good');
+    } else if (card === 'pass') {
+      G.scratchedThisRound++;
+      resolveCoupon(idx, true);
+      return;
+    }
+    renderAll();
+  }
+
+  function chooseCoupon(idx) {
+    if (G.over) return;
+    const c = G.coupons[idx];
+    if (c.done || c.chosen) return;
+    if (G.selectedCardIdx !== null) {
+      applyCardToCoupon(idx);
+      return;
+    }
+    c.chosen = true;
+    sfx.card();
+    renderAll();
+  }
+
+  function resolveCoupon(idx, forDealer = false) {
+    const c = G.coupons[idx];
+    if (c.done || G.over) return;
+    c.done = true;
+    c.revealed = true;
+    if (!forDealer) G.scratchedThisRound++;
+
+    const who = forDealer ? 'Олегыч' : 'Игрок';
+    const d = describeCoupon(c);
+
+    if (c.type === 'zero') {
+      log(`${who} вскрыл пустышку 0 ₽.`);
+    } else if (c.type === 'jackpot') {
+      if (Math.random() < 0.5) {
+        const win = scaleVal(350, c);
+        if (forDealer) { G.dealerCash += win; }
+        else { G.cash += win; G.couponIncome += win; }
+        sfx.cash();
+        log(`💎 ДЖЕКПОТ 1%! ${who} выбил +${win} ₽ живыми деньгами!`, 'good');
+      } else {
+        const loss = scaleVal(120, c);
+        if (forDealer) { G.dealerCash = Math.max(0, G.dealerCash - loss); }
+        else { G.cash = Math.max(0, G.cash - loss); }
+        sfx.bad();
+        log(`💎 Джекпот 1% обернулся ОФЕРТОЙ! ${who} потерял ${loss} ₽.`, 'bad');
+      }
+    } else if (c.type === 'hotdog') {
+      if (!forDealer) G.hotdogs++;
+      sfx.cash();
+      log(`🌭 ${who} нашёл Хот-дог!`, 'good');
+    } else if (c.type === 'banana') {
+      if (!forDealer) G.bananas++;
+      sfx.cash();
+      log(`🍌 ${who} получил Банан в инвентарь!`, 'good');
+    } else if (c.type === 'stock') {
+      const lots = stockLots(c);
+      if (lots === 0) {
+        log(`📉 ${who}: лот NEOT срезан картой ÷3 до 0 (в портфель не попал).`, 'good');
+      } else {
+        if (!forDealer) {
+          for (let i = 0; i < lots; i++) G.stocks.push({ buyPrice: c.amount, round: G.round });
+          G.stockDropValue += c.amount * lots;
+        }
+        sfx.card();
+        log(`📉 ${who} получил ${lots} лот(а/ов) акции NEOT (цена ${c.amount} ₽ × ${lots}).`, 'warn');
+      }
+    } else if (c.type === 'default') {
+      const cnt = defaultCount(c);
+      if (cnt > 0) {
+        if (forDealer) G.dealerDefaults += cnt;
+        else G.defaults += cnt;
+        sfx.bad();
+        log(`💀 ${who} поймал ДЕФОЛТ (+${cnt})!`, 'bad');
+      } else {
+        log(`🛡 Карта ÷3 спасла ${who} от дефолта!`, 'good');
+      }
+    } else if (c.type === 'offer') {
+      const pen = scaleVal(c.amount, c);
+      if (forDealer) G.dealerCash = Math.max(0, G.dealerCash - pen);
+      else G.cash = Math.max(0, G.cash - pen);
+      sfx.bad();
+      log(`📜 ${who} попал на оферту: −${pen} ₽.`, 'bad');
+    } else if (c.type === 'cash') {
+      const val = scaleVal(c.amount, c);
+      if (c.delay && !forDealer) {
+        G.holds.push({ amount: val, dueRound: G.round + c.delay });
+        sfx.card();
+        log(`⏳ Выплата +${val} ₽ зависла в холде на ${c.delay} раунд(а).`, 'warn');
+      } else {
+        if (forDealer) G.dealerCash += val;
+        else { G.cash += val; G.couponIncome += val; }
+        sfx.cash();
+        log(`💵 ${who} получил +${val} ₽ по купону.`, 'good');
+      }
+    }
+
+    checkEnd();
+    renderAll();
+  }
+
+  function nextRound(skippedByHotdog = false) {
+    if (G.over) return;
+    if (!skippedByHotdog && G.scratchedThisRound < 1) return;
+
+    // Если >= 11 раунд — ход Олегыча (при пропуске хода пикает и себе, и игроку!)
+    if (G.round >= 11) {
+      const avail = G.coupons.map((c, i) => c.done ? -1 : i).filter(i => i >= 0);
+      if (avail.length > 0) {
+        const dIdx = pick(avail);
+        resolveCoupon(dIdx, true);
+        if (G.over) return;
+      }
+      if (skippedByHotdog) {
+        const avail2 = G.coupons.map((c, i) => c.done ? -1 : i).filter(i => i >= 0);
+        if (avail2.length > 0) {
+          const pIdx = pick(avail2);
+          log('🌭 Из-за пропуска хода Олегыч вскрыл купон за игрока!', 'warn');
+          resolveCoupon(pIdx, false);
+          if (G.over) return;
+        }
+      }
+    }
+
+    G.round++;
+
+    // Разблокировка холдов
+    const ready = G.holds.filter(h => h.dueRound <= G.round);
+    G.holds = G.holds.filter(h => h.dueRound > G.round);
+    ready.forEach(h => {
+      G.cash += h.amount;
+      G.couponIncome += h.amount;
+      log(`✅ Пришёл задержанный купон: +${h.amount} ₽!`, 'good');
+    });
+
+    // Добор 1 карты
+    addCard();
+
+    // Проверка ФНС каждые 10 раундов (10, 20, 30...)
+    if (G.round % 10 === 0) {
+      runTaxInspection();
+    }
+
+    dealRound();
+    checkEnd();
+    renderAll();
+  }
+
+  function runTaxInspection() {
+    G.taxChecks++;
+    const rate = 0.15 + 0.05 * (G.taxChecks - 1);
+    const base = G.couponIncome + G.stockDropValue - G.bananaSpend - (G.stockLoss * 2);
+    const tax = Math.max(0, Math.round(base * rate));
+    G.cash = Math.max(0, G.cash - tax);
+
+    const dealerTax = Math.round(G.dealerCash * rate * 0.5);
+    G.dealerCash = Math.max(0, G.dealerCash - dealerTax);
+
+    sfx.tax();
+    log(`🏛 Проверка ФНС (раунд ${G.round}, ставка ${Math.round(rate * 100)}%): удержано ${tax} ₽!`, 'bad');
+
+    showModal(
+      `🏛 Визит ФНС • Раунд ${G.round}`,
+      `<p>Налоговая инспекция провела выездную проверку (ставка НДФЛ: <b>${Math.round(rate * 100)}%</b>).</p>
+       <table class="tax-table">
+         <tr><td>Купонный доход</td><td>+${G.couponIncome} ₽</td></tr>
+         <tr><td>Цена акций при выпадении</td><td>+${G.stockDropValue} ₽</td></tr>
+         <tr><td>Банановый расход</td><td>−${G.bananaSpend} ₽</td></tr>
+         <tr><td>Убыток с акций × 2 (сальдирование)</td><td>−${G.stockLoss * 2} ₽</td></tr>
+         <tr><td><b>Налоговая база</b></td><td><b>${Math.max(0, base)} ₽</b></td></tr>
+         <tr><td><b>К уплате (${Math.round(rate * 100)}%)</b></td><td style="color:var(--red)"><b>−${tax} ₽</b></td></tr>
+       </table>
+       <p style="font-size:12px;color:var(--muted)">С оппонента Олегыча тоже удержано ${dealerTax} ₽.</p>`
+    );
+  }
+
+  function checkEnd() {
+    if (G.over) return;
+    if (G.defaults >= 10) {
+      G.over = true;
+      sfx.bad();
+      showModal('💀 ПОРАЖЕНИЕ: 10 ДЕФОЛТОВ', `<p>Вы собрали 10 дефолтов на раунде ${G.round}. Касса остановилась на <b>${G.cash} ₽</b>.</p><p>Совет Олегычей благодарит за участие в размещении!</p>`);
+    } else if (G.cash >= 1000) {
+      G.over = true;
+      sfx.cash();
+      showModal('🏆 ПОБЕДА: 1000 ₽ СОБРАНО!', `<p>Вы переиграли систему на <b>${G.round}-м раунде</b>, собрав <b>${G.cash} ₽</b> при ${G.defaults} дефолтах!</p>`);
+    } else if (G.dealerDefaults >= 10) {
+      G.over = true;
+      sfx.cash();
+      showModal('🏆 ПОБЕДА: ОЛЕГЫЧ В ДЕФОЛТЕ!', `<p>Совет Олегычей поймал 10-й дефолт на <b>${G.round}-м раунде</b>! Ваша касса: <b>${G.cash} ₽</b>.</p>`);
+    }
+  }
+
+  // Inventory actions
+  $('#useHotdog').onclick = () => {
+    if (G.over || G.hotdogs <= 0) return;
+    G.hotdogs--;
+    addCard(); addCard();
+    sfx.card();
+    log('🌭 Вы съели Хот-дог: получено +2 карты, ход пропущен!', 'warn');
+    nextRound(true);
+  };
+
+  $('#useBanana').onclick = () => {
+    if (G.over || G.bananas <= 0 || G.defaults <= 0) return;
+    G.bananas--;
+    const cost = Math.round(G.cash * 0.19);
+    G.cash = Math.max(0, G.cash - cost);
+    G.bananaSpend += cost;
+    G.defaults = Math.max(0, G.defaults - 1);
+    sfx.cash();
+    log(`🍌 Банан: −${cost} ₽ (19%) на плантации, снят 1 дефолт!`, 'good');
+    renderAll();
+  };
+
+  $('#sellStock').onclick = () => {
+    if (G.over || G.stocks.length === 0) return;
+    const lot = G.stocks.shift();
+    const price = currentStockPrice();
+    const feeRate = currentStockFeeRate();
+    const fee = Math.round(price * feeRate);
+    const net = Math.max(0, price - fee);
+    G.cash += net;
+    const loss = Math.max(0, lot.buyPrice - net);
+    if (loss > 0) G.stockLoss += loss;
+    sfx.card();
+    log(`📉 Продана акция NEOT: ${price} ₽ − ${fee} ₽ сборов = +${net} ₽${loss ? ` (убыток ${loss} ₽ пойдёт в декларацию ×2)` : ''}.`, loss ? 'warn' : 'good');
+    checkEnd();
+    renderAll();
+  };
+
+  $('#btnNext').onclick = () => nextRound(false);
+  $('#btnNew').onclick = initGame;
+  $('#btnSound').onclick = () => {
+    soundOn = !soundOn;
+    $('#btnSound').textContent = soundOn ? '🔊 Звук' : '🔇 Без звука';
+  };
+  $('#mClose').onclick = () => $('#modal').close();
+
+  function showModal(title, html) {
+    $('#mTitle').textContent = title;
+    $('#mBody').innerHTML = html;
+    $('#modal').showModal();
+  }
+
+  function log(msg, cls = '') {
+    const el = document.createElement('div');
+    el.className = 'log-entry ' + cls;
+    el.textContent = `[Р${G.round}] ${msg}`;
+    const list = $('#logList');
+    list.prepend(el);
+    while (list.children.length > 35) list.lastChild.remove();
+  }
+
+  function renderDealerSvg() {
+    const panic = G.dealerDefaults >= 6 || G.cash >= 800;
+    const active = G.round >= 11;
+    const mouth = panic ? 'M24 48 Q34 41 44 48' : 'M24 45 Q34 52 44 45';
+    const brow = active ? 'stroke="#ff5c6c"' : 'stroke="#1a2234"';
+    $('#dealerSvg').innerHTML = `
+      <svg viewBox="0 0 68 68" width="68" height="68">
+        <rect width="68" height="68" fill="#131f36"/>
+        <path d="M12 68 C14 52 54 52 56 68" fill="#2b4270"/>
+        <polygon points="31,54 37,54 35,68 33,68" fill="#ff5c6c"/>
+        <circle cx="34" cy="34" r="18" fill="#f3c59f"/>
+        <path d="M16 26 Q34 10 52 26 L50 18 Q34 6 18 18 Z" fill="#2c3548"/>
+        <circle cx="27" cy="33" r="2.6" fill="#161b26"/>
+        <circle cx="41" cy="33" r="2.6" fill="#161b26"/>
+        <path d="M22 28 L31 30 M37 30 L46 28" ${brow} stroke-width="2" stroke-linecap="round"/>
+        <path d="${mouth}" fill="none" stroke="#161b26" stroke-width="2.4" stroke-linecap="round"/>
+        ${panic ? '<circle cx="49" cy="28" r="2.5" fill="#7ec8ff"/>' : ''}
+      </svg>`;
+  }
+
+  function renderCoupons() {
+    const row = $('#couponsRow');
+    row.innerHTML = '';
+    const hasPendingScratch = G.coupons.some(x => x.chosen && !x.done);
+    G.coupons.forEach((c, idx) => {
+      const box = document.createElement('div');
+      box.className = 'coupon'
+        + (G.selectedCardIdx !== null && !c.done && !c.chosen ? ' targeted' : '')
+        + (c.revealed && !c.done ? ' revealed-border' : '')
+        + (c.done ? ' done' : '');
+
+      const mods = [];
+      const net = c.multCount - c.divCount;
+      if (net > 0) mods.push(`×${Math.pow(3, net)}`);
+      if (net < 0) mods.push(`÷${Math.pow(3, -net)}`);
+      if (c.revealed && !c.done) mods.push('ПРОЯВЛЕН');
+
+      const showSecret = c.done || c.chosen || c.revealed;
+      const info = showSecret ? describeCoupon(c) : null;
+
+      let stageHtml = '';
+      if (!c.chosen && !c.done) {
+        // Перевёрнутый рубашкой вверх билет — в DOM нет секретного текста, если не проявлен!
+        stageHtml = `
+          <div class="prize-under" style="background:repeating-linear-gradient(135deg,#182744 0 12px,#1f3154 12px 24px)">
+            <div class="prize-icon">${c.revealed ? info.icon : '🎟️'}</div>
+            <div class="prize-title">${c.revealed ? info.title : 'БИЛЕТ ЗАКРЫТ'}</div>
+            <div class="prize-sub">${c.revealed ? info.sub : 'Примени трюки или выбери билет'}</div>
+          </div>`;
+      } else {
+        stageHtml = `
+          <div class="prize-under">
+            <div class="prize-icon">${info.icon}</div>
+            <div class="prize-title">${info.title}</div>
+            <div class="prize-sub">${info.sub}</div>
+          </div>
+          ${!c.done ? `<canvas class="scratch-cv" width="260" height="162"></canvas>` : ''}`;
+      }
+
+      let btnHtml = '';
+      if (c.done) {
+        btnHtml = `<button class="btn-sec" disabled>Вскрыт</button>`;
+      } else if (c.chosen) {
+        btnHtml = `<button class="btn-sec" data-fast="${idx}">🪙 Стереть быстро</button>`;
+      } else if (G.selectedCardIdx !== null) {
+        btnHtml = `<button class="btn-mint" data-apply="${idx}">Применить карту</button>`;
+      } else {
+        btnHtml = `<button class="btn-mint" data-choose="${idx}" ${hasPendingScratch ? 'disabled' : ''}>👆 Выбрать и стереть</button>`;
+      }
+
+      box.innerHTML = `
+        <div class="coupon-head">
+          <span>Купон #${idx + 1}</span>
+          <span class="coupon-tag">${mods.length ? mods.join(' • ') : (c.done ? 'ВСКРЫТ' : (c.chosen ? 'СТИРАЙ!' : 'РУБАШКА'))}</span>
+        </div>
+        <div class="scratch-stage">${stageHtml}</div>
+        <div class="coupon-actions">${btnHtml}</div>`;
+
+      row.appendChild(box);
+
+      if (c.chosen && !c.done) {
+        const cv = box.querySelector('canvas');
+        setupScratchCanvas(cv, idx, c.revealed);
+      }
+      box.querySelector(`[data-choose="${idx}"]`)?.addEventListener('click', () => chooseCoupon(idx));
+      box.querySelector(`[data-fast="${idx}"]`)?.addEventListener('click', () => resolveCoupon(idx, false));
+      box.querySelector(`[data-apply="${idx}"]`)?.addEventListener('click', () => applyCardToCoupon(idx));
+    });
+  }
+
+  function setupScratchCanvas(cv, idx, isRevealed) {
+    const ctx = cv.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+    grad.addColorStop(0, isRevealed ? '#48689c' : '#8d99ae');
+    grad.addColorStop(0.5, isRevealed ? '#6284bd' : '#cbd5e1');
+    grad.addColorStop(1, isRevealed ? '#48689c' : '#94a3b8');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, cv.width, cv.height);
+
+    ctx.fillStyle = '#1e293b88';
+    ctx.font = 'bold 16px Trebuchet MS';
+    ctx.textAlign = 'center';
+    ctx.fillText(isRevealed ? 'ПРОЯВЛЕНО (СОТРИ)' : 'СОТРИ МОНЕТКОЙ', cv.width / 2, cv.height / 2 + 5);
+
+    let drawing = false, ticks = 0;
+    function scratchAt(e) {
+      if (G.selectedCardIdx !== null) return;
+      const rect = cv.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (cv.width / rect.width);
+      const y = (e.clientY - rect.top) * (cv.height / rect.height);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ticks++;
+      if (ticks % 3 === 0) sfx.scratch();
+      if (ticks >= 20) {
+        // Check cleared percentage
+        const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+        let cleared = 0;
+        for (let i = 3; i < data.length; i += 16) if (data[i] < 40) cleared++;
+        if (cleared / (data.length / 16) > 0.45) {
+          resolveCoupon(idx, false);
+        }
+      }
+    }
+
+    cv.addEventListener('pointerdown', e => {
+      if (G.selectedCardIdx !== null) { applyCardToCoupon(idx); return; }
+      drawing = true; cv.setPointerCapture(e.pointerId); scratchAt(e);
+    });
+    cv.addEventListener('pointermove', e => { if (drawing) scratchAt(e); });
+    cv.addEventListener('pointerup', () => { drawing = false; });
+    cv.addEventListener('pointercancel', () => { drawing = false; });
+  }
+
+  function renderAll() {
+    $('#uiCash').textContent = `${G.cash} ₽`;
+    $('#barCash').style.width = `${Math.min(100, (G.cash / 1000) * 100)}%`;
+
+    $('#uiDef').textContent = `${G.defaults} / 10`;
+    $('#barDef').style.width = `${Math.min(100, (G.defaults / 10) * 100)}%`;
+
+    const dPct = Math.round(defaultChance() * 100);
+    $('#uiRound').textContent = `${G.round} • ${dPct}%`;
+    $('#barRound').style.width = `${Math.min(100, dPct * 2)}%`;
+
+    const roundsToTax = 10 - (G.round % 10);
+    const nextRate = 15 + 5 * G.taxChecks;
+    $('#uiTax').textContent = `${roundsToTax === 10 ? 'СЕЙЧАС' : roundsToTax + ' р.'} • ${nextRate}%`;
+    $('#barTax').style.width = `${((G.round % 10) || 10) * 10}%`;
+
+    $('#tblRound').textContent = G.round;
+    const hasPendingScratch = G.coupons.some(x => x.chosen && !x.done);
+    $('#btnNext').disabled = G.over || G.scratchedThisRound < 1 || hasPendingScratch;
+    $('#pickHint').textContent = hasPendingScratch
+      ? 'Дотри выбранный купон до конца!'
+      : (G.scratchedThisRound < 1 ? 'Выбери и сотри минимум 1 купон' : 'Можно идти дальше или выбрать ещё');
+
+    // Dealer
+    $('#phaseBadge').textContent = G.round < 11 ? 'Раунды 1–10: Разогрев' : 'Раунд 11+: Дуэль с Олегычами';
+    $('#dealerStatus').textContent = G.round < 11
+      ? 'Олегычи вступят в игру с 11-го раунда'
+      : `Касса Олегыча: ${G.dealerCash} ₽ • Дефолты Олегыча: ${G.dealerDefaults} / 10`;
+    if (G.defaults >= 7) $('#dealerQuote').textContent = '«Осторожнее, инвестор, купоны уже дымятся!»';
+    else if (G.round >= 11) $('#dealerQuote').textContent = '«Теперь тянем по очереди. Оферту не желаете?»';
+    else $('#dealerQuote').textContent = '«Стирай монеткой, брат. Пока платим как часы!»';
+    renderDealerSvg();
+
+    // Hand
+    $('#handCount').textContent = G.hand.length;
+    const handRow = $('#handRow');
+    handRow.innerHTML = '';
+    G.hand.forEach((key, idx) => {
+      const def = CARD_DEFS[key];
+      const btn = document.createElement('button');
+      btn.className = 'tcard' + (G.selectedCardIdx === idx ? ' active' : '');
+      btn.innerHTML = `<b>${def.name}</b><span>${def.desc}</span>`;
+      btn.onclick = () => {
+        G.selectedCardIdx = G.selectedCardIdx === idx ? null : idx;
+        renderAll();
+      };
+      handRow.appendChild(btn);
+    });
+
+    // Inventory
+    $('#invHotdog').textContent = G.hotdogs;
+    $('#useHotdog').disabled = G.over || G.hotdogs <= 0;
+    $('#invBanana').textContent = G.bananas;
+    $('#useBanana').disabled = G.over || G.bananas <= 0 || G.defaults <= 0;
+
+    const sp = currentStockPrice(), sf = Math.round(currentStockFeeRate() * 100);
+    $('#invStock').textContent = G.stocks.length;
+    $('#stockInfo').textContent = `Котировка: ${sp} ₽ • Сборы (НДС+комиссии): ${sf}%`;
+    $('#sellStock').disabled = G.over || G.stocks.length === 0;
+    if (G.stocks.length > 0) {
+      const net = Math.max(0, sp - Math.round(sp * currentStockFeeRate()));
+      const loss = Math.max(0, G.stocks[0].buyPrice - net);
+      $('#stockDetail').textContent = `1-й лот взят по ${G.stocks[0].buyPrice} ₽ → на руки ${net} ₽${loss ? ` (убыток ${loss} ₽ × 2 в ФНС)` : ''}`;
+    } else {
+      $('#stockDetail').textContent = '';
+    }
+
+    // Holds
+    const hl = $('#holdsList');
+    if (G.holds.length === 0) {
+      hl.innerHTML = '<div style="color:var(--muted);font-size:12px">Задержанных выплат нет.</div>';
+    } else {
+      hl.innerHTML = G.holds.map(h => `<div class="log-entry warn">+${h.amount} ₽ придёт в раунде ${h.dueRound}</div>`).join('');
+    }
+
+    renderCoupons();
+  }
+
+  initGame();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Побрей хомяка • НеоТранс (NEOT) — сатирический симулятор</title><meta name="theme-color" content="#141f37"><link rel="canonical" href="https://eutr.uk/hamster/"><link rel="icon" type="image/png" sizes="16x16" href="../favicon16.png"><link rel="icon" type="image/png" sizes="32x32" href="../favicon.png"><link rel="apple-touch-icon" sizes="120x120" href="../favicon120.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff9e8;background:radial-gradient(#253453 1px, transparent 1.5px) 0 0/18px 18px,#141f37;font: bold 16px 'Trebuchet MS',Arial,sans-serif}
+main{width:min(1140px,96%);margin:clamp(10px,3vh,36px) auto}header,.row,button,.stat{display:flex;align-items:center;gap:12px}header{margin-bottom:20px}h1,h2,p{margin:0}h1,h2,.heavy{font-family:Impact,'Arial Black',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.02em}h1{font-size:clamp(23px,4vw,48px);line-height:1;transform:skew(-7deg);text-shadow:0 4px #060e20}em{color:#ffcd47;font-style:normal}.cash{margin-left:auto;color:#ffda5c;font-size:clamp(17px,2.4vw,28px);white-space:nowrap}button{font:inherit;cursor:pointer;justify-content:center;border:3px solid #0a1326;border-radius:14px;color:#101c32;background:#ffcf4c;box-shadow:inset 0 3px #ffffff77,0 4px #090f20;transition:filter .15s,transform .12s;touch-action:manipulation}button:hover:enabled{filter:brightness(1.11);transform:translateY(-2px)}button:active:enabled{transform:translateY(3px);box-shadow:none}button:disabled{cursor:default;filter:saturate(.25);opacity:.65}
+#sound{width:46px;height:46px;background:#344969;color:white}svg{flex:none}section{display:grid;grid-template-columns: minmax(0,1fr) 300px;gap:20px}.box{background:#263957;border:3px solid #080f21;border-radius:22px;box-shadow:inset 0 3px #ffffff1c,0 6px #090f20;overflow:hidden}.bar{padding:14px 18px;display:flex;align-items:center;gap:16px}.track{height:20px;flex:1;background:#111e35;border:3px solid #10192b;border-radius:20px;overflow:hidden}#fill{height:100%;background:repeating-linear-gradient(120deg,#42dbad 0 13px,#67edbd 13px 24px);transition:width .1s}#pct{min-width:45px;text-align:right}canvas{width:100%;display:block;touch-action:none;cursor:none}#hint{text-align:center;padding:12px 4px;color:#ffdf80;min-height:44px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px 18px}.actions button{height:68px;line-height:1.15;gap:8px;font-weight:900}.actions button:nth-child(2){background:#63e1ba}.actions button:last-child{background:#83cdff}.actions span,.icon{font-size:32px;filter:drop-shadow(0 2px 0 #0002)}.alert .actions button:enabled{animation:bounce .5s infinite alternate}@keyframes bounce{to{transform:translateY(-5px);outline:2px solid white}}
+aside{padding:20px 16px;display:flex;flex-direction:column;gap:14px}h2{font-size:25px}article{padding:12px;background:#1b2b47;border:2px solid #101c33;border-radius:14px}small{display:block;color:#bbcde7;font-size:14px;margin-top:3px;font-weight:500}article button{margin-top:10px;height:38px;width:100%;border-radius:10px}article button:disabled{background:#506788;color:white;opacity:1;filter:none;box-shadow:none}footer{margin-top:auto}.stat{justify-content:space-between;margin-top:8px;color:#c0d0e7}.stat b{color:#fff}.note{text-align:center;font-size:13px;color:#9badcc;margin:18px auto}
+@media(max-width:900px){section{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(3,1fr)}h2,footer{grid-column:1/-1}footer{display:flex;justify-content:space-between}}
+@media(max-width:630px){.actions{padding:0 6px 12px;gap:4px}.actions button{flex-direction:column;font-size:13px;gap:3px;height:80px;padding:2px}.actions span{font-size:24px}#hint,.bar{font-size:14px}.bar{padding:10px;gap:7px}.track{height:15px}header{gap:7px;margin-bottom:12px}#sound{width:36px;height:36px}header>svg{display:none}aside{display:flex;padding:14px;gap:8px}article{display:flex;justify-content:space-between;align-items:center;padding:8px}article button{width:30%;margin:0}footer{font-size:14px}.stat{gap:4px}h1{max-width:48%}section{gap:14px}}
+</style>
+<style>
+main{margin:12px auto;width:min(1140px,97%)}header{margin-bottom:12px}h1{font-size:clamp(22px,3.8vw,40px)}aside{gap:9px;padding:12px}aside h2{font-size:20px}.bar{padding:9px 14px;gap:10px}#cop{color:#8bf4d1;white-space:nowrap}article{padding:9px}article button{margin-top:5px;height:33px}article p,.water p{font-size:14px;color:#dce7ff;font-weight:400;margin:5px 0;line-height:1.24}.actions{gap:7px;padding:0 10px 12px}.actions button{height:55px;gap:5px;font-size:15px;position:relative;line-height:1.04;background:#ffdb78}.actions button:nth-child(3n+2){background:#81e7c7}.actions button:nth-child(3n){background:#9cd8ff}.actions small{color:#233554;font-size:13px;font-weight:bold}.actions span{font-size:25px}.actions button.pick{outline:3px solid #fff;animation:bounce .38s infinite alternate!important}.alert .actions button:enabled{animation:none}.actions button:disabled{opacity:.55}.water{grid-column:1/-1;background:#162844;border-radius:12px;padding:10px}.water button{padding:6px 2px;font-size:14px;flex:1;background:#365478;color:white;border:2px solid #111c34;box-shadow:none;border-radius:9px}.water button.active{background:#ffcf4c;color:#152341}.water .row{gap:4px;margin:6px 0}.meter{height:15px;margin-top:8px;position:relative;background:linear-gradient(90deg,#526888 40%,#4de2a9 40% 60%,#526888 60%);border-radius:8px}#needle{position:absolute;background:white;width:5px;top:-3px;height:21px;border-radius:4px;box-shadow:0 0 4px #000}#hint{padding:9px 3px;min-height:38px}.bar{flex-wrap:wrap}#board{align-self:start}canvas{max-height:58vh;object-fit:contain;background:#172843}#stage{background:#142640;max-width:calc(58vh * 1.70833);margin:auto}#stage canvas{height:auto;max-height:none}.note{margin:14px auto}.icon{font-size:25px}
+@media(max-width:900px){section{display:flex;flex-direction:column;gap:10px}aside{display:contents}#board{width:100%;order:1}.water{order:0;padding:6px 10px}.water h2{display:none}.water .row{margin:0}.water p{margin:4px 0}article,footer,aside>h2{order:2}article{display:flex;gap:9px;justify-content:space-between;align-items:center}article button{width:22%;flex:none}article .row{min-width:30%}.bar{padding:7px}.actions button{font-size:14px}}
+@media(max-width:630px){.actions button{height:73px;font-size:12px;gap:2px}.actions small{font-size:11px}.actions span{font-size:21px}.actions{gap:5px;padding:0 4px 9px}#cop{font-size:12px}#hint{font-size:13px}.bar{gap:4px}.water p{font-size:12px}.water button{font-size:13px}article{display:grid;grid-template-columns:1fr 90px}article p{grid-row:2;grid-column:1/-1}article button{width:100%}.meter{height:10px}#needle{height:16px}}
+</style><style>#papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px;margin:12px 0}#papers button{text-align:left;padding:8px;justify-content:space-between;font-size:14px;min-height:77px}#papers b{white-space:nowrap}#papers small{font-size:13px;color:#28334e}#papers .owned{background:#75ecc7;opacity:1;filter:none}#papers button:disabled:not(.owned){opacity:.85}#awards{margin-top:16px;padding:14px}#trustBar{height:100%;background:#ffcb45}#room{width:100%;padding:6px;margin-top:8px;background:#a5caff}#board{align-self:stretch}.actions{padding-bottom:10px}#stage{max-width:none}aside{gap:7px}.water button:disabled.active{opacity:1;filter:none}#room:disabled{opacity:.6}#studioAction{background:#6ae6c5;color:#152341;width:100%;padding:7px}article p{font-size:13px}#timing{min-height:30px}
+@media(min-width:901px) and (max-height:900px){main{width:min(1060px,97%)}#stage{max-width:calc(54vh * 1.7083)}#board{background:#20324d}.actions button{height:51px}}
+@media(max-width:900px){#room{order:3}#timing{min-height:0}#papers{grid-template-columns:repeat(2,1fr)}#papers button{display:block}#studioAction{font-size:13px;padding:4px}.water{display:grid;grid-template-columns:1fr 1fr;gap:4px}.water .row,.water #rules,.water .meter{grid-column:1/-1}.water #room{margin:0}.water #timing{grid-column:1/-1}.water #room,.water #studioAction{grid-row:5}.water #room{grid-column:2}.water #studioAction{grid-column:1}}</style><style>
+body{padding-bottom:94px}main{max-width:1160px}#market{padding:12px;background:#192a45;position:sticky;top:6px;z-index:4;border-radius:16px;box-shadow:0 4px #0e1628}#market.red{border-color:#ff675b}.quote,.rescue,#live{display:flex;align-items:center;justify-content:space-between;gap:8px}#price{color:#61efbc;font-size:26px}.red #price,.red #ticker{color:#ff857b}#ticker{text-align:center;font-size:14px;padding:7px 0;color:#ffdd79}#chart,#hosts{cursor:auto;touch-action:auto;object-fit:fill;max-height:none}#chart{margin-top:7px;border-radius:8px}.rescue button{display:block;flex:1;padding:7px 0;font-size:14px;line-height:1.15;border-radius:10px}.rescue button+button{background:#83dbff}.rescue small{color:#223456;font-size:13px;font-weight:bold}.rule,#session{font-size:14px;line-height:1.3;margin:10px 0 0;color:#deebff;font-weight:400}#session{color:#7fe6cb;font-weight:700;margin-top:5px}
+#live{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#101d35;border-top:3px solid #536a85;padding:0 max(calc((100vw - 1140px)/2),10px);box-shadow:0 -4px 16px #07112855}#live>div{flex:1;padding:5px 8px}#live strong{font-size:12px;letter-spacing:1px;color:#ff8370}#hosts{width:210px;height:75px}#quip{margin-top:4px}#pause{padding:7px 13px}#end{max-width:min(420px,90%);text-align:center;background:#203553;color:white;border:3px solid #ffca43;border-radius:20px;padding:26px}#end::backdrop{background:#080f23c9}#end p{line-height:1.55;margin:18px 0}#resume{width:100%;padding:12px}#end h2{color:#ffd75a}#deck{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px;margin-top:14px}#deck h2,#deck footer{grid-column:1/-1}#deck footer{display:flex;justify-content:space-around;flex-wrap:wrap}#deck article{display:flex;flex-direction:column;align-items:stretch}#deck button{margin-top:auto;width:100%}#deck p{margin-bottom:10px}#deck .row{min-width:0}
+@media(min-width:901px){section{grid-template-columns:minmax(0,1fr) 325px;gap:12px}aside.box{overflow:visible;background:none;box-shadow:none;padding:0;border:none;gap:12px}.water{padding:12px}.actions{grid-template-columns:repeat(5,minmax(0,1fr))}.actions button{height:83px;flex-direction:column;gap:3px;font-size:14px;padding:2px}.actions span{font-size:22px}.actions small{font-size:12px}.actions button:last-child{background:#ffde57}#board{align-self:start}}
+@media(max-width:900px){#market{order:-1;display:grid;grid-template-columns:1fr 1.2fr;gap:3px 8px;padding:7px;top:0}#chart{grid-row:1/4;grid-column:2;height:110px;margin:0}#market .rule{grid-column:1/-1;font-size:12px;margin:2px}#ticker{font-size:12px;padding:0}#session,.quote small{display:none}.rescue button{font-size:12px;padding:4px 0}.rescue small{font-size:11px}#price{font-size:19px}.quote{font-size:13px}#deck{grid-template-columns:repeat(2,1fr)}#hosts{width:155px;height:58px}#live{font-size:13px}#live strong{font-size:10px}.actions button:last-child{grid-column:1/-1;height:44px;flex-direction:row}.actions button:last-child small{display:inline;margin-left:10px}}
+@media(max-width:560px){#market{grid-template-columns:1.35fr 1fr}.quote{font-size:12px}#hosts{width:104px;height:45px}#live{gap:2px;padding:0 3px}#live>div{padding:3px;font-size:12px}#pause{font-size:12px;padding:7px 4px}#deck{gap:5px;padding:5px}#deck .icon{display:none}#deck article{font-size:14px}#deck footer{gap:8px}#deck .row{display:block}.rescue{gap:2px}.rescue button{font-size:11px}#market .rule{font-size:11px}}
+</style><style>#pace{background:#263957;color:white;border:2px solid #536a85;border-radius:10px;font:inherit;padding:8px;cursor:pointer}#paceLabel{display:flex;align-items:center;gap:7px;font-size:14px;color:#afd1ef}#pace:focus-visible{outline:2px solid #ffc648}#escape{height:5px;background:#ffb244;transform-origin:left;transform:scaleX(0)}@media(max-width:630px){#paceLabel span{display:none}#pace{padding:5px;font-size:12px}#paceLabel{order:1}header{flex-wrap:wrap}header h1{max-width:39%}}</style><style>
+.rescue{align-items:stretch}.rescue button{padding:9px 3px 4px;min-width:0}.rescue button:disabled{opacity:1;filter:none;background:#293b56;color:#cbd6e8;box-shadow:none;border-color:#485b76}.rescue button:disabled small{color:#d7e1ef}.rescue .reason{display:flex;align-items:center;justify-content:center;min-height:32px;padding:4px 2px;margin-top:6px;border-radius:6px;background:#113b34;color:#98ffce;font-size:13px;font-weight:bold}.rescue :disabled .reason{background:#121f34;color:#ffe1a3}.rescue button:enabled{background:#7decb8;border-color:#42cc99}.rescue button:focus-visible{outline:3px solid white}.rescue small{line-height:1.2}
+@media(max-width:900px){#market .rescue{grid-column:1/-1}#market #chart{grid-row:1/3;height:78px}#market .rescue button{padding:4px;font-size:13px}#market .rescue small{display:inline;margin-left:4px;font-size:12px}#market .rescue .reason{min-height:23px;margin-top:3px;font-size:12px}}
+</style><style>
+#market .rescue{display:grid;grid-template-columns:1fr 1fr;gap:6px}#market #buy:enabled{background:#ffca66;border-color:#ef9c43}#market #star{grid-column:1/-1;background:#ccb0ff;border-color:#a882f9;display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:5px 8px}#market #star:disabled{background:#293b56;border-color:#485b76}#star .reason{margin:0;min-height:26px;padding:4px}#market #star small{font-size:12px}#market .rescue .reason{min-height:25px}#profit{grid-column:1/-1;background:#0e2036;border-radius:10px;padding:7px 10px;margin-top:8px;color:#d0def5;font-size:14px}#profit div{display:flex;justify-content:space-between;align-items:center;gap:4px}#profit b{color:#77f2bd}#profit small{font-size:13px;margin:4px 0 0}#profit .down{color:#ff998b}#cash.paid{color:#73ffbd}#deck{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){#market{position:relative}#profit{margin:0;padding:5px 8px;font-size:13px}#profit small{font-size:12px}#deck{grid-template-columns:repeat(2,1fr)}}
+</style><style>
+#flashNews,#task,#next,#clock,#tape{display:none}
+#market .quote{grid-area:quote}#market #ticker{grid-area:tick}#market #chart{grid-area:chart}#market .rescue{grid-area:orders}#market #profit{grid-area:profit}#market .rule{grid-area:rule}#market #session{grid-area:session}
+#flashNews{grid-area:news}#clock{grid-area:clock}#task{grid-area:goal}#tape{grid-area:tape}#next{grid-area:next}
+.trading #board,.trading .water,.trading #deck,.trading #awards,.trading .note{display:none}
+.trading section,.trading aside.box{display:block;background:none;border:0;box-shadow:none;padding:0}
+.trading #market{display:grid;grid-template-columns:1.75fr 1fr;grid-template-areas:"quote clock" "news goal" "chart orders" "chart profit" "tick next" "tape rule" "session session";gap:12px;padding:20px;align-items:center;position:static}
+.trading #market #chart{width:100%;height:auto;margin:0;grid-area:chart;aspect-ratio:20/9}
+.trading #market .rescue{grid-area:orders;gap:10px}.trading #market .rescue button{font-size:16px;min-height:65px}.trading #market .rescue small{display:block}
+.trading #market .quote strong{font-size:23px}.trading #price{font-size:34px}
+.trading #clock,.trading #task,.trading #flashNews,.trading #tape{display:block}
+#clock{background:linear-gradient(90deg,#3ecaa0 var(--left,100%),#12213a 0) bottom / 100% 5px no-repeat;padding-bottom:10px;font-size:18px;text-align:right;color:#9be8fb}#task,#flashNews{border-radius:12px;padding:14px;line-height:1.3;background:#233b5b}
+#flashNews{border-left:6px solid #ffc250;font-size:clamp(17px,2vw,24px)}#flashNews.bad{border-color:#ff705a;background:#482938}#flashNews.good{border-color:#51e2ac;background:#143f44}
+#flashNews small,#task small{color:#ebf4ff}#task{color:#ffe598}#tape{font-size:14px;line-height:1.55;color:#c5d5ef}
+.trading #ticker{font-size:18px}.trading .red #ticker{background:#622e3e;border-radius:8px;color:white}
+.trading.closed #next{display:flex;padding:12px}.closed #market .rescue{display:none}
+.actions button{height:auto;min-height:100px;padding:5px 2px}.actions small{line-height:1.16}.actions .boost{display:block;color:#162946;font-size:12px;margin-top:3px}
+#phase{color:#9de8d0;text-align:center;padding:5px;font-size:14px}.trading #phase{display:none}
+@media(max-width:900px){body:not(.trading) #market{display:block}body:not(.trading) #market .rescue,body:not(.trading) #market .rule,body:not(.trading) #market #chart{display:none}body:not(.trading) #market #profit{margin:4px 0}
+.trading #market{grid-template-columns:1fr 1fr;grid-template-areas:"quote clock" "news news" "chart chart" "tick tick" "orders orders" "next next" "goal goal" "profit profit" "rule rule" "tape tape";padding:9px;gap:6px}
+.trading #market #chart{max-height:27vh}.trading #market .quote strong{font-size:14px}.trading #price{font-size:19px}#clock{font-size:14px}#task,#flashNews{padding:9px}.trading #market .rescue button{min-height:48px;font-size:13px}.trading #market #ticker{font-size:14px}.actions button:last-child{min-height:66px}.actions button{min-height:94px}.actions .boost{font-size:11px}}
+</style><style>#papers{grid-template-columns:repeat(4,1fr);gap:10px}#papers button{display:flex;flex-direction:column;align-items:stretch;justify-content:start;padding:13px;border-radius:12px;gap:7px;line-height:1.2;background:#ffdd79}#papers button:disabled:not(.owned){filter:none;opacity:1;background:#263f61;color:#fff;box-shadow:none}#papers button:disabled:not(.owned) small{color:#c6d6ef}#papers button span{font-size:12px}#papers strong{font-size:16px}#papers button b{margin-top:auto;padding-top:7px;border-top:1px solid #72879b77}#papers button.owned{background:#75ecc7}#papers small{font-size:14px}#awards .row{flex-wrap:wrap}#awards .track{min-width:50px}@media(max-width:900px){#papers{grid-template-columns:repeat(2,1fr)}}@media(max-width:450px){#papers button{padding:9px}#papers strong{font-size:14px}}</style><style>
+#coach{max-width:1160px;margin:0 auto 13px;background:linear-gradient(115deg,#263d61,#182a46);border:2px solid #405779;border-radius:17px;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+#coach h2{font-size:clamp(18px,2.1vw,25px);text-transform:none;letter-spacing:0;font-family:inherit}
+#mission{font-weight:500;line-height:1.35;color:#e4edff;max-width:810px}#rank{display:block;color:#ffda69;font-size:13px;font-weight:bold;letter-spacing:1px;margin-bottom:3px}
+#course{grid-column:2;grid-row:1 / 3;padding:10px 15px;background:#a2d8ff}#route{grid-column:1/-1;display:flex;gap:4px;margin-top:3px}#route i{height:5px;border-radius:8px;flex:1;background:#415675}#route i.past{background:#50d8ac}#route i.here{background:#ffcb42}
+#guide{width:min(490px,94%);max-height:88dvh;overflow:auto;border:3px solid #57789e;color:white;background:#1a2e4d;border-radius:24px;padding:22px;text-align:center;box-shadow:0 12px 50px #081122aa}
+#guide::backdrop{background:#081328cd;backdrop-filter:blur(3px)}#guide h2{margin:8px 0;color:#ffdc66;font-size:26px}#guide p{line-height:1.45;font-weight:500;margin:10px auto 16px;white-space:pre-line}
+#guide button{width:100%;padding:11px;margin:8px 0}#guide #secondary{color:#d8eaff;background:#314f77}#guide #chapterList{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}#chapterList button{display:block;text-align:left;font-size:14px;background:#87ddc1;margin:0;padding:9px}#chapterList button:disabled{background:#394e6d;color:#cedaf0;opacity:.85}#chapterList button.current{background:#ffcf4c}#guide [hidden],body .actions button[hidden]{display:none!important}
+#crest{font-size:42px}#guide #mapReturn{background:#accfff}#phase{display:none}
+body.early main{width:min(850px,96%)}body.early #coach{max-width:850px}body.early section{display:block}body.early aside,body.lesson #deck,body.lesson #awards,body.lesson .note,body.early #cop,body.early .actions,body.lesson #market,body.lesson .water,body.lesson #phase,body.lesson.buying section,body.lesson.buying footer{display:none}
+body.lesson:not(.trading):not(.watering):not(.buying) section{display:block}body.lesson.buying section{display:none!important}body.lesson:not(.trading):not(.watering) aside{display:none}
+body.lesson:not(.trading) #board{max-width:820px;margin:auto}
+body.lesson.buying.papers #awards,body.lesson.buying.gear #deck{display:block}
+body.lesson.buying #papers,body.lesson.buying.gear #deck{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+body.papers #papers button:nth-child(n+4),body.gear #deck article:nth-of-type(n+4){display:none}
+body.papers #awards>small:last-child{display:none}
+body.gear #deck article{display:flex;flex-direction:column;justify-content:space-between}
+body.lesson.trading #market{display:grid}body.lesson.watering .water{display:block}body.lesson:not(.watering):not(.luring) #board #stage{max-width:min(100%,calc(52vh * 1.708))}
+body.lesson.luring .actions{display:grid;grid-template-columns:repeat(3,1fr);max-width:690px;margin:auto}
+body.early.luring .actions{grid-template-columns:1fr;max-width:330px}body.lesson.luring .actions button{height:auto;min-height:75px}
+body.lesson .actions button:enabled{outline:2px solid #fff3a2}
+body.drill #market .rule,body.drill #market #session,body.drill #market #profit,body.drill #market #tape,body.drill #market #task{display:none}
+body.drill #market .rescue{display:block}body.drill #market .rescue button{display:none!important}body.sellLesson #market #buy,body.prLesson #market #pr,body.starLesson #market #star{display:block!important;width:100%;padding:14px;font-size:18px}
+body.drill #market .rescue button:enabled{outline:3px solid #ffdf71}
+body.lesson:not(.luring):not(.trading) .actions{display:none}
+body.lesson #live strong{color:#ffc464}
+@media(max-width:700px){#coach{padding:9px;gap:5px}#course{padding:8px;font-size:13px;grid-row:1}#mission{grid-column:1/-1;font-size:14px}body.lesson.buying #papers,body.lesson.buying.gear #deck{grid-template-columns:1fr}#guide{padding:14px}body.lesson.luring .actions button{font-size:12px}body.lesson.luring .actions small{display:block}body.lesson.watering .water{display:grid}body.drill #market #chart{max-height:30vh}}
+</style><style>#adopt{margin:12px auto;padding:10px 20px;background:#a0ffcf}#adopt[hidden]{display:none}body.early #phase{display:none}body.lesson #board #hint{font-size:15px}body.lesson.luring #board #stage{max-width:min(100%,44vh * 1.708)}body.lesson.trading #market #chart{grid-row:3/5}body.lesson.buying #deck h2{grid-column:1/-1}body.lesson:not(.trading) #board{align-self:start}body.lesson #board .actions button[hidden]{display:none!important}@media(max-width:900px){body.lesson.trading #market #chart{grid-row:3}body.lesson #board .actions button:last-child{grid-column:auto}}</style><style>
+#hardMode{background:#ff985e;padding:9px 14px;grid-column:3;grid-row:1/3;align-self:stretch}
+#coach{grid-template-columns:1fr auto auto}#refill{display:none}
+.hard #coach{background:linear-gradient(110deg,#452039,#242642);border-color:#d15e57}
+.hard #rank{color:#ffb982}.hard #route{display:none}.hard #stage{max-width:min(100%,74vh)}.hard #coach{padding:7px 12px}.hard #mission{font-size:14px}.hard #board .actions button{min-height:77px}.hard #board .actions span{font-size:18px}.hard #hardMode{background:#ffd297}
+.hard #refill{display:flex;padding:7px 10px;background:#65ebc6;font-size:14px;white-space:nowrap;margin:0}
+.hard #board .bar{flex-wrap:wrap}
+.hard #escape{height:8px;background:linear-gradient(90deg,#ff485d,#ffd345)}
+.hard .alert #hint{background:#692139;color:#fff4ab;font-variant-numeric:tabular-nums}
+.hard .actions button{animation:none!important}
+.hard .actions button:disabled{opacity:.64}
+.hard .actions button:focus:not(:focus-visible){outline:none}
+@media(max-width:700px){#hardMode{grid-row:1;padding:7px;font-size:13px}#coach{gap:4px}.hard #refill{font-size:12px;padding:4px 6px}.hard #board .bar{gap:5px}.hard #board #round{font-size:12px}}
+</style><main><header><svg width="58" height="58" viewBox="0 0 60 60"><g stroke="#071124" stroke-width="4" stroke-linejoin="round"><path fill="#f45343" d="M4 13L34 4 56 13 48 48 25 57 8 46Z"/><path fill="#fff7d9" d="M17 16H48L44 24H29L28 27H41L38 34H26L25 37H39L35 45H10Z" stroke="none"/></g></svg><h1>Побрей <em>хомяка</em></h1><a href="https://eutr.uk/" style="text-decoration:none;padding:7px 12px;border-radius:10px;background:#263957;border:2px solid #536a85;color:#ffd86b;font-size:13px;white-space:nowrap;">← Мемориал</a><div class="cash" id="cash">0 ₽</div><label id="paceLabel"><span>Темп</span><select id="pace" aria-label="Скорость игры"><option value="0.5">×0,5</option><option value="0.75" selected>×0,75</option><option value="1">×1</option></select></label><button id="sound" aria-label="Звук"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z" fill="white"/><path id="waves" stroke="white" fill="none" stroke-width="2.3" stroke-linecap="round" d="M16 8Q20 12 16 16M19 4Q26 12 19 20"/></svg></button></header><div id="coach"><div><span id="rank"></span><h2 id="lessonName"></h2></div><div id="mission" role="status"></div><button id="course">Уровни</button><button id="hardMode">🔥 Хард</button><div id="route"></div></div><button id="adopt" hidden></button>
+<section><div class="box" id="board"><div id="phase">1 / 2 · Стрижка → 2 / 2 · Торги</div><div class="bar"><em id="round"></em><div class="track"><div id="fill"></div></div><b id="pct"></b><span id="cop"></span><button id="refill">R · +25 копиума</button></div><div id="stage"><canvas width="1640" height="960" aria-label="Води машинкой по шерсти хомяка"></canvas></div><div id="escape"></div><div id="hint" role="status"></div><div class="actions"><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button></div></div>
+<aside class="box"><div id="market" class="box">
+<div id="clock"></div><div id="flashNews"></div><div id="task"></div><div id="tape"></div><button id="next">Следующий хомяк</button><div class="quote"><div><strong>НЕОТРАНС</strong> <small>NEOT • Симулятор</small></div><b id="price">350 ₽</b></div>
+<canvas id="chart" width="600" height="270" aria-label="График игровой цены NEOT"></canvas>
+<div id="ticker" role="status">Старт с первого взмаха</div>
+<div class="rescue"><button id="buy"><b id="sellLabel">Продать</b><small>Q · курс −25 ₽</small><span class="reason" id="buyState"></span></button><button id="pr">Пиар за 90 ₽<small>W · защита 8 с</small><span class="reason" id="prState"></span></button><button id="star"><div>🎩 Нанять Шансонье<small>E · 150 ₽ · курс +6 ₽/с на 10 с</small></div><span class="reason" id="starState"></span></button></div>
+<div id="profit"><div><span id="lots"></span><b id="rate"></b></div><small id="paid"></small></div>
+<p class="rule">Удерживай курс от <em>300 ₽</em>. Проведёшь <span id="limit">6,7 с</span> подряд ниже — проиграешь партию. За стрижку +1 лот. Пиар вернёт курс хотя бы к 300 ₽ и защитит от падения, кроме твоих продаж.</p>
+<div id="session"></div></div><div class="water"><h2>Вода в кадре</h2><div class="row"><button>Без воды</button><button>Ле Воте</button><button>Сосновый Бор</button></div><p id="rules"></p><div class="meter"><i id="needle"></i></div><p id="timing"></p><button id="studioAction">Поставить воду</button><button id="room">Зайти в студию</button></div></aside></section><div class="box" id="deck"><h2>Прокачка</h2><footer><div class="stat">Побрито <b id="wins"></b></div><div class="stat">Сбежало <b id="lost"></b></div><div class="stat">Лучшая серия <b id="best"></b></div></footer></div><div class="box" id="awards"><div class="row"><h2>Стена дипломов</h2><div class="track"><div id="trustBar"></div></div><em id="trust"></em></div><small id="info"></small><div id="papers"></div><small>Все купленные дипломы видны на стене в студии.</small></div><p class="note">«Слабые выйдут, сильные докупят» · Биржевая сатира · Реплики в игре вымышлены</p></main><div id="live"><canvas id="hosts" width="420" height="150" aria-label="Ведущие в студии"></canvas><div><strong>● ВЕДУЩИЕ В ЭФИРЕ</strong><div id="quip">Триста пятьдесят. Ни рублём меньше!</div></div><button id="pause">Пауза</button></div>
+<dialog id="guide"><div id="crest"></div><h2 id="guideTitle"></h2><p id="guideText"></p><div id="chapterList"></div><button id="primary"></button><button id="secondary"></button></dialog><dialog id="end"><h2 id="headline"></h2><p id="details"></p><button id="resume">Продолжить</button></dialog>
+<script>
+const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),ink='#321f29',pi=Math.PI,rand=Math.random
+let data={money:0,w:0,l:0,b:0,u:[0,0,0],mute:false,streak:0}
+try{Object.assign(data,JSON.parse(localStorage.ham350v1||'{}'))}catch{}
+function save(){try{localStorage.ham350v1=JSON.stringify(data)}catch{}}
+let speed=[.5,.75,1].includes(data.speed)?data.speed:.75,returnFrom=410
+function setSpeed(n){speed=n;data.speed=speed;$('#pace').value=String(speed);$('#limit').textContent=+(5/speed).toFixed(1)+' с';save()}
+$('#pace').onchange=e=>{setSpeed(+e.target.value);e.target.blur()}
+setSpeed(speed)
+let ac
+function beep(f=600,l=.08){if(data.mute)return;try{ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;g.gain.value=.055;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+l);o.start();o.stop(ac.currentTime+l)}catch{}}
+function audio(){$('#waves').setAttribute('d',data.mute?'M16 8L23 16M23 8L16 16':'M16 8Q20 12 16 16M19 4Q26 12 19 20');$('#sound').title=data.mute?'Включить звук':'Выключить звук'}
+$('#sound').onclick=()=>{data.mute=!data.mute;audio();save();beep()};audio()
+data.u[3]??=0
+const shop=['Шире лезвие','Дивиденды','Сила убеждения','Фабрика копиума'].map((name,i)=>{
+let a=document.createElement('article');a.innerHTML='<div class="row"><span class="icon">'+['💈','💰','📢','🧪'][i]+'</span><div>'+name+'<small></small></div></div><p>'+['Захватывает больше шерсти за взмах. Каждый уровень добавляет 12 пикселей к радиусу.','За каждый процент стрижки платят на 70% базовой ставки больше.','Даёт ещё 2 секунды, чтобы выбрать приманку при побеге.','Хот-дог, кофе и носик дают ещё 6 единиц копиума за уровень.'][i]+'</p><button></button>';$('footer').before(a)
+let b=a.querySelector('button'),cost=()=>[90,140,75,95][i]*(1+data.u[i])**2
+b.onclick=()=>{if(data.money>=cost()&&data.u[i]<5){data.money-=cost();data.u[i]++;beep(980);hud();save();if(level===7)passed("Улучшение куплено. В следующей стрижке оно уже будет работать.")}}
+return ()=>{let n=data.u[i];a.querySelector('small').textContent='Ур. '+n+' · '+['Радиус '+(34+n*12+(has(0)?15:0)),'Доход ×'+(1+n*.7).toFixed(1), 'Запас +'+(n*2)+' с','За приманку +'+(20+n*6)][i];b.disabled=n>=5||data.money<cost();b.textContent=n>=5?'Максимум':'＋ '+cost()+' ₽'}
+})
+for(let [key,name,desc,cost] of [['broker','Личный брокер','Каждый проданный лот приносит на 20% больше денег.',450],['extraLot','Премия акциями','За каждого второго побритого хомяка в партии получаешь ещё один лот.',650]]){
+let a=document.createElement('article');a.innerHTML='<div>'+name+'</div><p>'+desc+'</p><button></button>';$('footer').before(a)
+let b=a.querySelector('button');b.onclick=()=>{if(data[key]||data.money<cost)return;data[key]=true;data.money-=cost;hud();save();beep(820)}
+shop.push(()=>{b.disabled=!!data[key]||data.money<cost;b.textContent=data[key]?'Куплено':'＋ '+cost+' ₽'})
+}
+function hud(){wall();incomePanel();$('#cash').textContent=data.money.toLocaleString('ru')+' ₽';$('#wins').textContent=data.w;$('#lost').textContent=data.l;$('#best').textContent=data.b;shop.forEach(f=>f())}
+function shape(color,s=0){if(color){c.fillStyle=color;c.fill()}if(s){c.strokeStyle=typeof s==='string'?s:ink;c.lineWidth=typeof s==='number'?s:4;c.stroke()}}
+function oval(x,y,w,h,col,s=0,r=0){c.beginPath();c.ellipse(x,y,w,h,r,0,pi*2);shape(col,s)}
+function box(x,y,w,h,r,col,s=0){c.beginPath();c.roundRect(x,y,w,h,r);shape(col,s)}
+function path(d,col,s=0){let a=new Path2D(d);if(col){c.fillStyle=col;c.fill(a)}if(s){c.strokeStyle=typeof s==='string'?s:ink;c.lineWidth=typeof s==='number'?s:4;c.stroke(a)}}
+function label(t,x,y,size,color,style='bold'){c.fillStyle=color;c.textAlign='center';c.font=style+' '+size+'px Arial';c.fillText(t,x,y)}
+function at(x,y,f,r=0,z=1){c.save();c.translate(x,y);c.rotate(r);c.scale(z,z);f();c.restore()}
+c.scale(2,2);c.lineJoin=c.lineCap='round'
+function scene(){
+let sky=c.createLinearGradient(0,0,0,340);sky.addColorStop(0,'#52bee9');sky.addColorStop(1,'#fffae1');box(0,0,820,480,0,sky)
+oval(692,85,62,62,'#fff7b744');oval(692,85,46,46,'#fff5b4')
+for(let [x,y,z] of [[100,61,1],[234,102,.6],[586,87,.8],[777,50,.7]])at(x,y,()=>{for(let [u,v,w] of [[-45,0,25],[0,-14,40],[39,1,24]])oval(u,v,w,w,'#fffdf1');box(-84,0,168,24,12,'#fffdf1')},0,z)
+path('M0 249Q80 108 200 209L332 131L520 244Q600 107 691 192Q771 107 820 130V365H0Z','#7fc3bc')
+path('M0 256Q200 143 375 280Q630 180 820 216V352H0Z','#8cc974')
+for(let i=0;i<32;i++)oval(i*28,288,32,28+i%5*7,'#55a478')
+box(0,303,820,200,0,'#a2b3c2');box(0,308,820,10,0,'#758ca4')
+path('M0 373L228 331H541L820 397V480H0Z','#bdcbd3')
+path('M-10 431L175 351H197L26 431ZM833 431L653 351H631L802 431Z','#fff2c0')
+box(-10,163,219,140,0,'#fff0c8','#354460');box(37,200,134,85,4,'#54869d','#354460')
+for(let x of [18,191])box(x,151,17,155,2,'#acbbc2','#354460')
+box(-25,111,276,66,8,'#fff9e9','#354460');box(-10,155,258,15,2,'#f34c37')
+label('НЕОТРАНС',112,144,31,'#df3829','italic 1000')
+for(let x of [54,132])at(x,232,()=>{path('M15 5Q38 3 33 53Q25 68 19 35',null,'#33415b');box(-19,-8,40,85,7,'#f66047','#354460');box(-13,2,28,21,3,'#e1faff','#354460');box(-24,70,50,9,3,'#354460')})
+box(720,231,20,91,2,'#8293ac','#354460');box(664,121,133,156,10,'#fff5d5','#354460');box(671,128,119,36,6,'#ef4e39');label('NEOT',730,155,25,'white','italic 900')
+for(let [i,t] of ['АИ-95','ВЫКУП'].entries()){box(672,170+i*50,117,46,5,'#243653');label(t,730,185+i*50,13,'#c9eeff');label(i?'350 ₽':'69.90',730,209+i*50,23,i?'#6ef9ad':'#ffce5f')}
+for(let x of [3,804]){oval(x,311,49,22,'#348369');oval(x,296,29,25,'#4eaf6a')}
+}
+scene();let bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;bg.getContext('2d').drawImage(cv,0,0)
+let t=0,x=410,y=265,mode,points,particles=[],pct,stage,phrase,until,deadline,duration,dir,start,used,drag=false,mouse=null,prev=null,earned,combo=0,flash=0,round,fur,cream
+const acts=[...document.querySelectorAll('.actions button')],hint=$('#hint')
+function say(str,s=2){phrase=str;until=t+s}
+function progress(){$('#pct').textContent=pct+'%';$('#fill').style.width=pct+'%'}
+const offers=[
+['🌭','Дать хот-дог',0,'Ладно. Но горчица за ваш счёт!','Ням. А второй по оферте?','Я с утра на одних лосях!'],
+['📈','Выкуп по 350 ₽',25,'В 2027-м? Я календарь завёл!','А мелкий шрифт тоже побрили?','Где мои триста пятьдесят?!'],
+['🧴','Показать носик',0,'Вот это напор инноваций!','Патент есть. А прибыль?','Чем вы вообще торгуете?'],
+['🎥','Записать обращение',10,'Ну, раз в галстуках, верю.','А звук на собрании точно был?','Руководство в студию!'],
+['💸','Сулить дивиденды',15,'Пассивный доход. Лежу.','Можно дивиденды семечками?','Когда отсечка?'],
+['📂','Открыть патенты',5,'Папка толстая. Беру ещё.','И на лысину патент есть?','Где ваши технологии?'],
+['☕','Налить кофе',0,'Я теперь долгосрочник до обеда.','Двойной эспрессо. Без плеча.','Я уснул на отчёте!'],
+['📺','Включить андерграунд',5,'Ну и? Что теперь?!','Он что, всё про нас знает?','Есть независимый разбор?'],
+['🚀','Разогнать ракету',20,'Следующая остановка — Луна!','Пристегните мой портфель!','Когда уже иксы?!'],['🍌','Обещать плантации',10,'Бананы вместо дивидендов?!','Мне два гектара и кожуру!','А где банановые плантации?']]
+let water=0,locked=false,needle=.5,want=-1,act=-1,age=0,turn=0,special=0,credit=0,regular=0,hairPaid=0,divPaid=0,runX=410,recordLine='',lastBeat=-1
+data.cop??=45;data.u[3]??=0
+const waters=[...document.querySelectorAll('.water button')]
+function fuel(n){let balance=Math.max(0,Math.min(100,copNow()+n));if(hard)hCop=balance;else data.cop=balance;$('#cop').textContent='Копиум '+balance+'/100';save()}
+function choose(i){
+if(locked||mode!=='play')return
+water=i;$('#studioAction').disabled=!i;waters.forEach((b,j)=>b.classList.toggle('active',i===j))
+$('#rules').textContent=['Обычная стрижка · доход ×1. Выбери воду до первого взмаха.','Дорогая вода! Хомяк ёрзает, на ответ на 1 с меньше. Доход ×1,7.','Ближе к народу. Лезвие шире на 25%, на ответ на 2 с больше. Доход ×0,8.'][i]
+$('#timing').textContent=i?'Жми «Поставить воду» в зелёной зоне.':'Поставь воду в зелёной зоне за +20 копиума.'
+}
+waters.forEach((b,i)=>b.onclick=()=>{
+if(locked||mode!=='play')return
+choose(i);if(i&&!studio)lobby();if(level===8&&i)coach('Нажми «Поставить воду», когда бегунок попадёт в зелёную зону. После этого нажми на кадр студии.')
+})
+function place(){
+if(locked||mode!=='play')return
+if(!water){say('Сначала выбери бутылку!');return}
+locked=true;if(level===8)coach('Вода на столе! Нажми на кадр студии, затем побрей хомяка. При побеге успей дать приманку до конца отсчёта.');let hit=Math.abs(needle-.5)<=.1;fuel(hit?20:5);if(hit&&has(6)){data.money+=200;earned+=200;hud();save()}$('#timing').textContent=hit?'Идеальная подача! +20 копиума'+(has(6)?' и 200 ₽':''):'Мимо зоны. +5 копиума за участие';say(water===1?'На моих дивидендах шикуете?':'Свои люди. Садитесь ближе!');beep(hit?920:370);waters.forEach(v=>v.disabled=true);$('#studioAction').disabled=true;buttons()}
+$('#studioAction').onclick=place
+const mult=()=>[1,1.7,.8][water],radius=()=>Math.min(hard?49:level<=8?42:120,34+data.u[0]*12+(has(0)?15:0))*(water===2?1.25:1)*(wide?(hard?1.35:2):1)
+let marks=[],tradingTime=0,nextEvent=0,events=[],headlines=[],prevBad=-1,opening=0,insured=false,wide=false,triple=false,noEscape=false,freeShield=false,tradeStart=0,goalSale=false,sessionBonus=0,placement=0
+const effects=['Лезвие ×2 до конца','Доход ×3 до конца','+90 ₽','−1 побег или 200 ₽','+220 ₽','Пиар бесплатно','+40 копиума сверху','Защита от новости','+280 ₽','+45 ₽ на открытии']
+const badStories=[
+['Независимые аналитики снизили оценку NEOT','В отчёте не нашли выручку от плантаций.',-42],
+['«Самый настоящий андерграунд» выпустил ролик','«Куда делась шерсть акционеров?» Хомяки продают.',-58],
+['Проверка патента на носик','У экспертов возникли вопросы к крышечке.',-32],
+['Задержка дивидендов','Обещанную сосиску разделили на кварталы.',-38],
+['Паника в Пульсе','В чате заметили, что на столе опять «Ле Воте».',-34]]
+const goodStories=[
+['Очередь за хот-догами','Заправки отчитались о рекордном спросе.',35],
+['Объявлен сбор бананов','На первой пальме обнаружили завязь.',39],
+['Патент одобрен','Незамерзайка теперь льётся с двух сторон.',28],
+['В студии новый диплом','Инвесторы аплодируют стоя.',31]]
+function drawStories(){
+let first=prevBad===0?1:prevBad===1?0:Math.floor(rand()*2);prevBad=first
+let other=2+Math.floor(rand()*(badStories.length-2)),g=goodStories[Math.floor(rand()*goodStories.length)]
+let list=[badStories[first],badStories[other],g]
+for(let i=2;i>0;i--){let j=Math.floor(rand()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+return list.map((item,i)=>({item,at:3.4+5*i+rand()*1.1}))
+}
+function bulletin(title,sub,kind=''){
+let b=$('#flashNews');b.className=kind;b.innerHTML=title+'<small>'+sub+'</small>'}
+function eventTick(){
+let ev=events[nextEvent]
+if(!ev)return
+let wait=ev.at-elapsed
+let [title,desc,impact]=ev.item;if(impact<0&&has(14))impact=Math.round(impact*.7)
+if(wait>(has(11)?3.3:2.3))return
+if(wait>0){
+let sec=Math.ceil(wait*10)/10
+if(ev.last!==sec){ev.last=sec;bulletin((impact<0?'▼ ':'▲ ')+title, 'Через '+sec.toFixed(1)+' с · '+signed(impact)+(impact<0?(shield>=wait?' · Пиар прикроет':insured?' · Есть страховка':' · Успей нажать W'):''),impact<0?'bad':'good')}
+return
+}
+let before=price,cover=impact<0&&(shield>0||insured)
+if(impact<0&&shield<=0&&insured){insured=false;change(0,'Страховка сработала')}
+else change(impact,title)
+let outcome=cover?'Падение отменено':signed(price-before)
+marks.push({i:historyLine.length-1,up:impact>0,cover,num:nextEvent+1});plot();headlines.unshift((nextEvent+1)+'. '+outcome+' · '+title);$('#tape').innerHTML=headlines.join('<br>')
+bulletin(title,desc+' '+outcome,cover||impact>0?'good':'bad');comment(desc);beep(cover||impact>0?850:145,.32);nextEvent++
+}
+function enterMarket(){
+if(level===11||level===12)coach(level===11?'Держи курс от 300 ₽. Нажми W перед плохой новостью или E для роста цены. Бонус за продажу необязателен.':'Продай лот от 350 ₽ клавишей Q. Затем удержи цену закрытия от 330 ₽. Защита W и концерт E помогут.')
+mode='trade';active=true;studio=false;elapsed=under=timer=momentum=lockout=0;newsLife=0;tradingTime=18;nextEvent=0;events=drawStories();headlines=[];goalSale=false;sessionBonus=0;tradeStart=data.money;placement=price
+document.body.classList.add('trading');document.body.classList.remove('closed')
+$('#tape').textContent='Лента событий · Все новости в игре вымышлены.'
+$('#pr').firstChild.textContent=freeShield?'Пиар бесплатно':'Пиар за 90 ₽'
+marks=[];historyLine=[price];change(6+(has(12)?15:0)+opening,'Открытие торгов')
+bulletin('Торги открыты · '+price+' ₽','Стрижка +'+(has(12)?21:6)+' ₽'+(opening?' · Банановые плантации +'+opening+' ₽':'')+(insured?' · Страховка от первой плохой новости':''))
+comment('Продавать сейчас или ждать до последнего?');marketUI();plot();quote();beep(940,.24);window.scrollTo(0,0)
+}
+function marketUI(){
+let remain=Math.max(0,tradingTime-elapsed)
+$('#clock').style['cssText']='--left:'+(100*remain/tradingTime)+'%';$('#clock').textContent=remain>0?'Торги · '+remain.toFixed(1)+' с':'Овертайм · верни 300 ₽'
+$('#task').innerHTML=(goalSale?'✓ Лот продан по цели':'Продай при курсе от 350 ₽')+'<small>Закройся от 330 ₽ и продай по цели, чтобы получить +'+(has(17)?550:250)+' ₽.</small>'
+}
+function endMarket(){
+active=false;mode='settled';sessionBonus=goalSale&&price>=330?(has(17)?550:250):0
+data.money+=sessionBonus;save();hud();document.body.classList.add('closed')
+$('#clock').style['cssText']='--left:0%';$('#next').textContent=level===11||level===12?'Итоги уровня':'Следующий хомяк'
+$('#clock').textContent='Закрытие · '+price+' ₽'
+$('#task').innerHTML=(sessionBonus?'✓ Задание выполнено · +'+sessionBonus+' ₽':'Бонус упущен')+'<small>'+(sessionBonus?'Премия уже на счёте.':!goalSale?'Не было продажи при курсе от 350 ₽.':'Курс закрылся ниже 330 ₽.')+'</small>'
+bulletin('Итог торгов '+signed(data.money-tradeStart),'Продажи +'+divPaid+' ₽ · Расходы −'+(tradeStart+divPaid+sessionBonus-data.money)+' ₽ · Премия +'+sessionBonus+' ₽',data.money>=tradeStart?'good':'bad')
+quote();beep(sessionBonus?1060:550,.28)
+}
+$('#next').onclick=()=>{if(mode==='settled'&&!paused){if(level===11){passed('Смена завершена. Курс на закрытии '+price+' ₽.');return}if(level===12){if(goalSale&&price>=330)passed('Акции проданы по цели. Курс закрытия '+price+' ₽. Все механики открыты!');else retry(goalSale?'Цена ушла ниже 330 ₽. Попробуй подстраховаться концертом перед закрытием.':'Продай хотя бы один лот по цене от 350 ₽.');return}reset();window.scrollTo(0,0)}}
+
+function buttons(){$('#refill').disabled=mode!=='run'||boosted;$('#refill').textContent=boosted&&mode==='run'?'R · использовано':'R · +25 копиума';document.body.classList.toggle('luring',level<11&&mode==='run');if(mode!=='run')$('#escape').style.transform='scaleX(0)'; $('#room').disabled=mode!=='play';
+acts.forEach((b,i)=>{let o=offers[i];b.hidden=!allowedLure(i);b.disabled=used[i]||mode==='done'||mode==='show'||copNow()<o[2];b.classList.toggle('pick',!hard&&mode==='run'&&want===i)
+b.innerHTML='<span>'+o[0]+'</span><div>'+((i+1)%10)+'. '+o[1]+'<small>'+(used[i]?'Использовано':(o[2]?'−'+o[2]:'+'+(20+data.u[3]*6))+' коп.'+(!hard&&mode==='run'&&want===i?' • +150 ₽':''))+'</small><span class="boost">'+(hard&&i===0?'Лезвие +35%':effects[i])+'</span></div>'})
+$('#board').classList.toggle('alert',mode==='run')}
+function calm(i){
+if(teaching||studio||paused||!allowedLure(i))return;if(mode!=='run'){if(mode==='play')say('Погоди, я ещё не убегаю!');return}
+if(hard){
+if(!fastLeft()){finish(false);return}
+if(used[i]||offers[i][2]>hCop)return
+if(i!==want){fastEnd-=350;badUntil=performance.now()+350;beep(135,.12);if(!fastLeft())finish(false);return}
+
+}
+if(used[i]||offers[i][2]>copNow())return
+if(level===2||level===6)coach(level===6&&i===0?'Копиум получен! Продолжай стрижку до следующего побега.':'Хомяк вернулся! Доведи стрижку до 100%.')
+let o=offers[i];used[i]=true;mode='show';cv.style.cursor='pointer';act=i;age=0;lastBeat=-1;returnFrom=x;drag=false;prev=null;special=i===0?1:i===1?2:i===3?3:0
+fuel(o[2]?-o[2]:hard?20+data.u[3]*6:10+data.u[3]*3)
+let pay=(want===i?(hard?(boosted?0:300):150):0)+[0,0,90,0,220,0,0,0,280,0][i]
+pay+=({0:has(1)?180:0,2:has(5)?250:0,4:has(7)?250:0,7:has(15)?320:0,8:has(16)?350:0})[i]||0
+if(i===0)wide=true
+if(i===1)triple=true
+if(i===3){noEscape=true;if(stage>=(round===1?2:3)-(trust()===100?1:0))pay+=200}
+if(i===5)freeShield=true
+if(i===7)insured=true
+if(i===6)fuel(40)
+if(i===9){comment('Обещаем банановые плантации! Первый урожай сразу после выкупа.');opening=has(10)?70:45}
+else if(i===3)comment('Камера работает? Сейчас всё объясним.')
+else if(i===1)comment('В 2027-м выкупим по 350. Слово даём!')
+else if(i===0)comment('Выдали дивиденды в натуральной форме.')
+data.money+=pay;earned+=pay;turn++;hud();save();buttons();beep(750)
+hint.textContent=(want===i?'Угадал желание! ':'')+(pay?'+'+pay+' ₽  ·  ':'')+(hard&&i===0?'Лезвие +35%':effects[i])
+say(o[3+Math.floor(rand()*2)],i===3?5:3)}
+acts.forEach((a,i)=>{a.onclick=()=>calm(i);a.title=effects[i]})
+window.onkeydown=e=>{if(teaching||e.repeat||paused||e.ctrlKey||e.altKey||e.metaKey)return
+if(e.code==='KeyR'&&hard)refill();else if(e.code==='KeyQ')support(true);else if(e.code==='KeyW')support(false);else if(e.code==='KeyE')support('star');else if(e.code==='KeyP')stopGame(false);else if(/^[0-9]$/.test(e.key))calm((+e.key+9)%10)}
+const diplomas=[
+['Мастер стрижки без записи','Радиус машинки +15 пикселей.'],
+['Кандидат сосисочных наук','Хот-дог приносит ещё 180 ₽.'],
+['Почётный донор копиума','После каждой стрижки +30 копиума.'],
+['Заслуженный держатель пакета','За продажу лота получаешь ещё 45 ₽.'],
+['Доцент кафедры «Дно уже было»','На каждый побег даётся ещё 3 секунды.'],
+['Кавалер ордена святого носика','За показ носика ещё 250 ₽.'],
+['Отличник по переливанию из пустого','За точную подачу воды получаешь 200 ₽.'],
+['Магистр дивидендов натурой','Обещание дивидендов даёт ещё 250 ₽.'],
+['Сам себе пресс-служба','Защита пиара длится 11 секунд вместо 8.'],
+['Лауреат премии «Тысяча чертей»','Концерт поднимает курс на 9 ₽ в секунду вместо 6.'],
+['Агроном Московской биржи','Плантации поднимают курс при открытии на 70 ₽.'],
+['Эксперт по развитию событий','Новости известны за 3,3 секунды вместо 2,3.'],
+['Ветеран битвы за 350','После стрижки торги открываются ещё на 15 ₽ выше.'],
+['Профессор усреднения на всю котлету','Продажа снижает курс всего на 15 ₽.'],
+['Главный по шортам и трусам','Потери от плохих новостей снижены на 30%.'],
+['Золотая кнопка андерграунда','Просмотр обзора приносит ещё 320 ₽.'],
+['Генерал ракетных войск Пульса','За запуск ракеты ещё 350 ₽.'],
+['Заслуженный оптимист отчётного года','За биржевое задание платят 550 ₽ вместо 250.'],
+['Финалист конкурса «Шерсть года»','За каждую законченную стрижку ещё 400 ₽.'],
+['Ректор академии вечного выкупа','Доход за каждый процент шерсти увеличен на 50%.']
+]
+let refund=0
+if(!data.uniqueSchool){
+for(let i of new Set(data.dips||[]))if(Number.isInteger(i)&&i>=0&&i<50)refund+=45+15*(i%10)+10*Math.floor(i/10)
+data.money+=refund;data.dips=[];data.uniqueSchool=true;save()
+}
+const has=i=>data.dips.includes(i)
+function trust(){return data.dips.length*5}
+function updateLabels(){
+$('#pr').querySelector('small').textContent='W · защита '+(has(8)?11:8)+' с'
+$('#star').querySelector('small').textContent='E · 150 ₽ · курс +'+(has(9)?9:6)+' ₽/с на 10 с'
+$('#buy').querySelector('small').textContent='Q · курс −'+(has(13)?15:25)+' ₽'
+effects[9]='+'+(has(10)?70:45)+' ₽ на открытии'
+effects[0]='Лезвие ×2'+(has(1)?' и 180 ₽':' до конца')
+effects[2]=has(5)?'+340 ₽':'+90 ₽'
+effects[4]=has(7)?'+470 ₽':'+220 ₽'
+effects[7]=has(15)?'Щит и 320 ₽':'Защита от новости'
+effects[8]=has(16)?'+630 ₽':'+280 ₽'
+acts.forEach((b,i)=>b.title=effects[i])
+}
+const papers=diplomas.map(([name,desc],i)=>{
+let cost=1200+200*i+(i===19?2000:0),b=document.createElement('button');$('#papers').append(b)
+b.innerHTML='<span>№ '+(i+1)+' · +5% доверия</span><strong>'+name+'</strong><small>'+desc+'</small><b></b>'
+b.onclick=()=>{if(has(i)||data.money<cost||active||paused)return
+data.money-=cost;data.dips.push(i);beep(1020,.3);save();updateLabels();hud();buttons();comment('На стену! '+name+'.');if(level===3){passed(name+'. '+desc+' Доверие выросло на 5%.');return}if(mode==='play'&&!studio)lobby()}
+return ()=>{let owned=has(i);b.classList.toggle('owned',owned);b.disabled=owned||data.money<cost;b.querySelector('b').textContent=owned?'✓ На стене':'Купить · '+cost.toLocaleString('ru')+' ₽'}
+})
+updateLabels()
+function wall(){$('#trust').textContent=data.dips.length+'/20 · '+trust()+'%';$('#trustBar').style.width=trust()+'%';papers.forEach(f=>f());$('#info').textContent=(refund?'Старые дипломы обменены на '+refund+' ₽. ':'')+'Каждый диплом покупается один раз и действует постоянно. Бонус к времени ответа +'+(trust()*.03+(has(4)?3:0)).toFixed(1)+' с. При 100% доверия отменяется последний побег.'}
+function baseLevel(){return data.w+data.l===0?30:22}
+let studio=false
+function lobby(){if(studio&&water&&!locked)place();studio=!studio;$('#room').textContent=studio?'Вернуться к хомяку':'Зайти в студию';drag=false;prev=null;cv.style.cursor=studio?'pointer':''}
+$('#room').onclick=()=>{if(mode==='play')lobby()}
+const photo=new Image();photo.src='studio.jpg'
+function bottle(i){
+if(!i)return
+box(-13,-120,26,42,6,i===1?'#459889':'#bde6ff',3);box(-27,-88,54,94,15,i===1?'#26735f':'#a9d8f6',4);box(-15,-129,30,15,4,i===1?'#bd4140':'#70a246',3)
+box(-26,-68,52,48,3,'#fffada');label(i===1?'ЛЕ':'СОСН.',0,-49,i===1?16:10,'#16436c');label(i===1?'ВОТЕ':'БОР',0,-32,13,'#20553e');box(-20,-79,6,63,3,'#ffffff77')}
+function studioView(){
+box(0,0,820,480,0,'#1c2a43')
+if(photo.naturalWidth)c.drawImage(photo,0,0,820,480)
+else fallback()
+for(let i=0;i<20;i++)at(30+i*40,46,()=>{
+if(!data.dips.includes(i)){oval(0,-14,2,2,'#777687');return}
+box(-14,-19,28,39,1,'#0004');box(-14,-20,27,38,1,['#825228','#34405a','#b68834','#4f2721','#bb8d1d'][Math.floor(i/4)],1)
+box(-11,-17,21,32,1,i%4?'#fff5ce':'#253553');let color=i%4?'#815334':'#ffce56';label('ДИПЛОМ',0,-9,4,color)
+for(let k=0;k<3;k++)box(-8,-5+k*3,15-k,1,0,color)
+oval(4,8,4,4,i%2?'#da4534':'#e0ad3c')
+label(String(i+1),-4,10,7,color)},Math.sin(i*53)*.05,1.34)
+box(9,110,115,31,5,'#c13238');label(studio?'СТУДИЯ':'REC',66,132,17,'white')
+box(682,110,128,31,6,'#152640');label('♥ '+trust()+'%',746,132,18,'#ffe9a8')
+at(locked?759:610+needle*160,locked?388:350,()=>bottle(water),0,.87)
+let j=age<1.8?0:1
+if(!studio){let sx=j?551:253;
+let jaw=1+Math.abs(Math.sin(age*15)*Math.cos(age*7))*5
+oval(sx,j?185:209,j?11:10,jaw,'#381e20')
+if(jaw>4)oval(sx,j?188:212,6,1.6,'#dc8379')
+oval(20,126,5+Math.sin(age*9),5+Math.sin(age*9),'white');path('M'+(sx-15)+' 275l15 -19 15 19','#fff7db',3)
+box(100,273,620,53,10,'#fff7db',4);label((turn%2?['Коллеги, шерсть временно недоступна.','Но у каждого будет свой носик!']:['Обещаем выкупить по 350 рублей!','Пока выкупаем только хот-доги.'])[j],410,308,24,ink)}
+box(0,400,820,80,0,'#101d35f5')
+label(studio?(locked?'Вода выбрана. Нажми на кадр и начинай брить.':'Выбери воду и поймай зелёную зону.'):'Пародийное обращение акционерам',410,431,21,'#ffdb68')
+label(studio?'Нажми на кадр, чтобы вернуться к хомяку.':'Нажми на кадр, чтобы пропустить',410,461,18,'white')}
+function fallback(){
+for(let d of [-1,1])at(410+d*180,175,()=>{box(-113,53,226,145,44,'#12224c',4);oval(0,0,66,79,'#e1ac88',5);oval(0,-55,62,24,'#aaa59e');for(let s of [-1,1])oval(s*24,-4,6,7,ink);oval(0,38,16,5,ink);if(d===1)oval(0,25,30,8,'#565051');path('M-25 79L0 130L25 79','#fafafa')})
+box(0,330,820,150,0,'#73452c')}
+const smooth=z=>{z=Math.min(1,Math.max(0,z));return z*z*(3-2*z)}
+function holding(){return mode==='show'&&[0,2,5,6,7].includes(act)}
+function paw(d,u,v,r=0,z=1){
+at(d*u,v,()=>{
+oval(0,0,25,36,'#ffb498',5)
+path('M-8 -30L-8 -21M5 -32L5 -22',null,'#b55f54')
+oval(0,9,12,10,'#ed836b')
+},d*r,z)}
+function holdItem(){
+const lift=smooth(age/.36)*(1-smooth((age-1.68)/.32)),bite=Math.max(0,(age-.33)/.42),chew=Math.sin(bite*pi)**2
+let n=Math.min(3,Math.floor(bite)),w=156-n*36
+let height=act===0?57+chew*14:act===6?82+Math.cos(age*7)*12:act===7?105:88
+let grip=act===0?w*.41:act===7?119:act===5?72:39
+at(x,y,()=>{
+let cy=height+55*(1-lift)
+if(lift>.001)at(0,cy,()=>{
+if(act===0){
+if(bite<3.6){
+box(-w/2,-21,w,43,20,'#ffa83d',5)
+box(-w/2-5,-13,w+10,23,11,'#cc462a',4)
+for(let i=-w/2+6;i<w/2-5;i+=10)oval(i,-2+Math.sin(i*.22)*4,7,3,'#ffec63',0,Math.cos(i*.22)*.65)
+box(-w/2,6,w,15,7,'#ffc45c',3)
+}
+}else if(act===6){
+oval(37,0,17,20,'#fff8dd',5);oval(37,0,8,10,cream)
+box(-35,-36,70,75,15,'#fff6d7',5);oval(0,-32,34,10,'#633b29',4);label('NEOT',0,13,19,'#cf4432','italic 900')
+}else if(act===2){
+box(-12,-63,23,22,3,'#205085',4);box(-32,-46,64,100,14,'#5ed8ff',5)
+path('M-11 -64V-80L26 -95L31 -84L2 -73V-64Z','#ffcb4e',4)
+box(-27,-22,54,49,6,'#efffff');label('−30°',0,10,20,'#195175')
+}else if(act===5){
+box(-83,-59,166,110,8,'#814330',5);box(-70,-50,140,95,3,'#fff1c8',3)
+label('ПАТЕНТ',0,-20,22,ink);label('НА НОСИК',0,0,14,ink);oval(34,21,15,15,'#ea6252',3);label('✓',34,28,21,'white')
+}else{
+box(-133,-76,266,141,13,'#17243c',5);label('▶ АНДЕРГРАУНД',0,-34,23,'#fc5c54');label('НУ И ЧТО ТЕПЕРЬ?',0,10,20,'white');box(-111,37,222*age/2,6,2,'#ef423c')
+}
+},act===6?-.25*Math.sin(age*5):0,lift)
+for(let d of [-1,1])paw(d,126+(grip-126)*lift,76+(height+14-76)*lift,.52-.29*lift,1-.28*lift)
+if(act===0&&bite>=1&&bite<4){
+let v=bite%1;for(let j=0;j<9;j++)oval(Math.cos(j*2.4)*v*94,40+v*v*119-j*1.6,4*(1-v),3*(1-v),'#ffce60',1)}
+if(act===6&&lift>.85)for(let k=0;k<3;k++){let q=(age+k*.31)%1;label('〰',-22+k*24,42-q*60,21,'#fff9c6')}
+})
+}
+function effect(){
+let beat=Math.floor(age*2.35)
+if(beat!==lastBeat){lastBeat=beat;beep(act===0?180+beat*45:460+beat*70,.07)}
+if(act===9){plantation();return}
+if(act===3){studioView();return}
+if(holding()){holdItem();return}
+if(act===1||act===4){
+for(let j=0;j<13;j++){let h=(age*245+j*87)%510;at(46+j*60,h-15,()=>{box(-34,-17,68,34,4,'#a4f6a0',3);label(act===1?'350 ₽':'₽',0,6,16,'#226343')},Math.sin(j+age*6)*.5)}
+}else if(act===8){at(160+age*250,450-age*225,()=>label('🚀',0,0,110,'white'));for(let j=0;j<15;j++)label('✦',145+age*250-j*9,440-age*225+j*10,20,'#fff192')}
+}
+function updateScene(dt){
+if(!locked){needle=.5+.485*Math.sin(t*3.1);$('#needle').style.left=needle*100+'%'}
+if(mode==='show'){age+=dt;x=returnFrom+(410-returnFrom)*smooth(age/.36);if(age>(act===3?3.7:2)){mode='play';act=-1;hint.textContent='Продолжай брить! Следи за желаниями хомяка.';buttons();cv.style.cursor='none'}}
+if(mode==='play'&&locked&&water===1)x+=(410+Math.sin(t*2.3)*57+Math.sin(t*3.5)*12-x)*Math.min(1,dt*7)
+if(mode==='play'&&water!==1)x=410
+}
+function reset(){
+hardUI();fastFrozen=null;boosted=false;
+document.body.classList.remove('trading','closed');active=false;opening=0;insured=wide=triple=noEscape=freeShield=false
+$('#pr').firstChild.textContent='Пиар за 90 ₽';plot()
+
+round=data.w+data.l+1;$('#round').textContent='Хомяк №'+round
+;[fur,cream]=[['#ed8830','#ffb749'],['#ad633d','#de9559'],['#a79ba5','#d8cdd1'],['#d67429','#ffca61']][(round-1)%4]
+x=410;y=265;used=Array(10).fill(false);mode='play';act=-1;want=-1;special=0;locked=false;credit=regular=hairPaid=divPaid=0;waters.forEach(v=>v.disabled=false);choose(0);fuel(0);pct=stage=earned=0;points=[];prev=null;drag=false
+for(let j=-150;j<=150;j+=15)for(let i=-165;i<=165;i+=15){let u=i+(j%30?7:0),v=j+rand()*5;if((u/164)**2+(v/157)**2<1&&!(Math.abs(u)<94&&v>-71&&v<45))points.push({u,v,r:13+rand()*6,k:rand(),cut:false})}
+say(['А по 350 точно выкупят?','Я тут чисто за дивидендами!','Это точно дно?','Я на всю котлету!'][round%4===0?3:round%4-1],5)
+hint.textContent=level<11?'Веди машинкой по шерсти, удерживая кнопку мыши.':'Веди машинкой с зажатой кнопкой. При побеге жми 1–9 или 0.';hud();progress();buttons()}
+function hamster(){
+let scared=mode==='run',win=mode==='done'&&pct===100
+oval(0,164,188,28,'#40517155')
+for(let d of [-1,1]){oval(d*109,-111,55,54,fur,7);oval(d*109,-111,35,34,'#fc9680',5);oval(d*80,148,48,25,'#ffa891',6,d*.13)}
+oval(0,5,169,163,'#ffdfb8',7)
+for(let p of points)if(!p.cut&&p.u*p.u/164**2+p.v*p.v/157**2>.72)oval(p.u,p.v,p.r,p.r,fur,6)
+for(let p of points)if(!p.cut)oval(p.u,p.v,p.r+1,p.r+1,p.v>42&&Math.abs(p.u)<100?'#fff0c9':p.v<-74||Math.abs(p.u)<112?cream:fur)
+for(let {u,v,k,cut} of points)if(!cut&&k<.32)at(u,v,()=>path('M-8 -3Q-6 7 0 2Q5 9 9 -3Q4 2 0 -3Q-5 1 -8 -3',v>42&&Math.abs(u)<100?'#eeb87988':'#7f341f45'),(k-.14)*3)
+if(!holding())for(let d of [-1,1])paw(d,126,76,.52)
+oval(0,-18,111,77,cream);oval(-36,8,64,44,'#fff0ca');oval(36,8,64,44,'#fff0ca')
+for(let d of [-1,1]){
+oval(d*92,2,20,11,'#ff9084')
+at(d*64,-33,()=>{if(win||act===0||(!scared&&t%4<.13))path('M-18 2Q0 -19 18 2',null,7);else{let r=scared?32:25;oval(0,0,r,r+3,'#fff',5);oval(-d*3,2,r-4,r,'#2d1c28');oval(-d*3,13,13,8,'#65412f');oval(-8,-9,8,8,'white');oval(6,5,4,4,'white')}},0)
+oval(d*68,-75,17,5,ink,0,scared?d*.55:-d*.16)
+for(let i=0;i<3;i++)oval(d*(45+i*6),12+i%2*6,2,2,'#ac6544')
+for(let i=0;i<2;i++)at(d*95,19+i*12,()=>{c.scale(d,1);path('M0 0L42 '+(i?12:-5),null,3)})
+}
+if(act===0){let chew=4+Math.sin((age-.33)/.42*pi)**2*9;oval(0,23,14,chew,ink);oval(0,23+chew*.42,8,chew*.38,'#fd8e8d')}
+else if(scared){oval(0,26,18,21,ink);oval(0,34,11,8,'#ff8087')}
+else{box(-12,13,24,23,5,'white',4);path('M0 20V35',null,2);path('M-27 8Q-15 28 0 10Q15 28 27 8M0 10V1',null,5)}
+path('M-13 -6Q0 -14 13 -6Q15 0 0 6Q-15 0 -13 -6','#854039',4)
+oval(-4,-5,4,2,'#ffb3a5')
+}
+function clip(){let r=radius()
+box(-26,12,52,109,21,'#ef4f3d',5);box(-26,38,52,52,8,'#25314c',4);box(-10,47,20,29,8,'#99a9c5',3);box(-6,51,12,10,3,'#5cffb3');box(-r,-4,r*2,28,5,'#c7d9de',5)
+for(let i=-r+3;i<r;i+=8)box(i,-10,5,16,2,'#efffff',2)}
+function finish(win){
+if(hard){hardStreak=win?hardStreak+1:0;data.hardBest=Math.max(data.hardBest,hardStreak);hardUI()}
+if(win){if(has(2))fuel(30);served++;lots+=1+(data.extraLot&&served%2===0?1:0);data.record=Math.max(data.record,served);}
+mode='done';deadline=t+2.6;drag=false;prev=null
+if(win){pct=100;progress();data.w++;data.streak++;data.b=Math.max(data.b,data.streak);let bonus=Math.round((100+Math.min(10,data.streak)*25)*mult())+(has(18)?400:0);data.money+=bonus;earned+=bonus;say('Гладко! +'+earned+' ₽ за раунд',3);hint.textContent='Серия ×'+data.streak+'  •  Бонус за стрижку +'+bonus+' ₽';beep(1050,.4)}
+else{data.l++;data.streak=0;hint.textContent='Сбежал! Заработанные '+earned+' ₽ остаются у тебя';say('Я лучше в облигации!',3);beep(135,.5)}
+if(hard&&!win)hint.textContent='Сбежал! Правильный ответ — '+((want+1)%10)+'. '+offers[want][1]
+if(level>=11&&(!hard||win))hint.textContent+='  •  Курс '+signed(diffIncome())+(win?' • +'+(data.extraLot&&served%2===0?2:1)+' лот.':'')
+save();buttons();hud()}
+function shave(px,py){
+if(paused||teaching||mode!=='play'||(level===8&&!locked))return
+let n=0,r=radius()
+for(let p of points)if(!p.cut&&Math.hypot(p.u+x-px,p.v+y-py)<r){p.cut=true;n++
+particles.push({x:p.u+x,y:p.v+y,vx:rand()*400-200,vy:-rand()*260-50,life:.65,col:p.v>42?'#fff0ca':cream})}
+if(!n)return;if(!locked){choose(0);locked=true;waters.forEach(v=>v.disabled=true);$("#timing").textContent="Без воды · новая подача в следующем раунде";$("#studioAction").disabled=true}
+let q=Math.floor(points.filter(p=>p.cut).length/points.length*100/0.93)
+let base=(Math.min(q,100)-pct)*plainRate()
+regular+=base;credit+=base*price/350
+let gain=Math.floor(credit+1e-8)
+credit-=gain;hairPaid+=gain
+data.money+=gain;earned+=gain;pct=Math.min(q,100);progress();hud();save()
+if(t>flash){beep(180+2*pct,.05);flash=t+.09}
+if(pct===100){for(let p of points)p.cut=true;finish(true);return}
+let levels=(round===1?[30,68]:[22,51,78]).map((v,i)=>v+Math.floor(trust()*[.25,.18,.12][i]));if(trust()===100)levels.pop();if(noEscape&&levels.length>stage)levels.splice(stage,1)
+if(hard){levels=[21,48,74];if(noEscape)levels.pop()}
+if(level===1)levels=[]
+if(level===2)levels=[42]
+if(level===6)levels=[28,64]
+if(level===8)levels=[49]
+if(pct>=levels[stage]){
+let options=offers.map((_,i)=>i).filter(i=>!used[i]&&data.cop>=offers[i][2]);want=hard?hardPick():options[Math.floor(rand()*options.length)];if(level===2)want=0;if(level===6)want=stage; if(level===8)want=0
+runX=x;mode='run';stage++;drag=false;prev=null;start=t;duration=Math.max(4,6-(round-1)*.22)+2*data.u[2]+(has(4)?3:0)+trust()*.03+[0,-1,2][water]+(special===3?5:0);special=0;if(hard){boosted=false;badUntil=0;fastWindow=1000+Math.floor(rand()*1001);fastEnd=performance.now()+fastWindow;fastFrozen=null}deadline=t+duration;dir=stage%2?1:-1;buttons();beep(320,.3)
+if(level===2||level===6){
+coach(level===2?'Хомяк убегает! Нажми «Дать хот-дог» или 1. В следующих раундах, если упустишь хомяка, серия прервётся, но деньги останутся.':stage===1?'Нажми 1. Хот-дог пополнит запас копиума и удвоит ширину лезвия.':'Нажми 2. Обещание выкупа стоит 25 копиума и утраивает доход с оставшейся шерсти.')
+say(offers[want][5],1e6)
+}else say(offers[want][5],hard?1e6:duration)}
+else if(pct>=85)say('Сними блестящие клочки!',1.4)}
+function move(e){
+let b=cv.getBoundingClientRect(),a=(e.clientX-b.left)*820/b.width,h=(e.clientY-b.top)*480/b.height;mouse={a,h}
+if(drag&&mode==='play'){let l=prev||mouse,k=Math.ceil(Math.hypot(l.a-a,l.h-h)/12)||1
+for(let i=1;i<=k;i++)shave(l.a+(a-l.a)*i/k,l.h+(h-l.h)*i/k);prev=mouse}}
+cv.onpointerdown=e=>{if(paused||teaching)return;if(studio){if(!locked&&water)place();lobby();return}if(mode==='show'){age=5;return}if(level===8&&!locked){say('Сначала поставь воду!',2);return}if(mode!=='play')return;cv.setPointerCapture(e.pointerId);drag=true;prev=null;move(e)}
+cv.onpointermove=move;cv.onlostpointercapture=cv.onpointerup=cv.onpointercancel=()=>{drag=false;prev=null};cv.onpointerleave=()=>mouse=null
+let lots=2,shield=0,concert=0,starClock=0
+const plainRate=()=>2*(1+.7*data.u[1])*mult()*(triple?3:1)*(has(19)?1.5:1)
+const salePrice=()=>Math.round(price*.25*(data.broker?1.2:1)+(has(3)?45:0))
+const diffIncome=()=>hairPaid-Math.floor(regular+1e-8)
+const signed=n=>(n>0?'+':'')+n+' ₽'
+function incomePanel(){
+function set(id,msg){let el=$(id);if(el.textContent!==msg)el.textContent=msg}
+set('#rate',(plainRate()*price/350).toFixed(2).replace('.',',')+' ₽ за 1%')
+$('#rate').classList.toggle('down',price<350)
+set('#sellLabel','Продать +'+salePrice()+' ₽')
+set('#lots','Лотов · '+lots)
+set('#paid','Продажи +'+divPaid+' ₽ · Курс к стрижке '+signed(diffIncome()))
+}
+let price,historyLine,under,active,paused=false,bankrupt=false,timer,elapsed,served,momentum,news,newsLife,lockout=0
+const chart=$('#chart').getContext('2d'),hosts=$('#hosts').getContext('2d'),modal=$('#end')
+data.record??=0
+function comment(msg){$('#quip').textContent=msg}
+function openMarket(){
+marks=[];lots=2;shield=concert=starClock=0;price=350;historyLine=[350];under=timer=elapsed=served=momentum=newsLife=lockout=0;news='';active=bankrupt=paused=false;plot();quote()
+}
+function plot(){
+let a=chart;a.save();a.scale(2,2);a.fillStyle='#0c192e';a.fillRect(0,0,300,135)
+let Y=p=>117-(p-260)*.65
+a.fillStyle='#ff544016';a.fillRect(0,Y(300),300,135-Y(300))
+a.font='bold 11px Arial';a.textAlign='right'
+for(let n of [260,300,350,400]){a.strokeStyle=n===300?'#ff746d':'#34445c';a.fillStyle=n===300?'#ff9183':'#a2b9d1';a.setLineDash([4,4]);a.beginPath();a.moveTo(0,Y(n));a.lineTo(268,Y(n));a.stroke();a.fillText(n,295,Y(n)+4)}
+a.setLineDash([]);a.lineWidth=2.7;a.lineJoin='round'
+let X=i=>263-Math.min(14,255/Math.max(1,historyLine.length-1))*(historyLine.length-1-i)
+for(let i=1;i<historyLine.length;i++){a.beginPath();a.moveTo(X(i-1),Y(historyLine[i-1]));a.lineTo(X(i),Y(historyLine[i]));a.strokeStyle=historyLine[i]>=historyLine[i-1]?'#55edb3':'#ff7169';a.stroke()}
+for(let m of marks){
+let xx=X(m.i),yy=Y(historyLine[m.i]),col=m.cover?'#70cdff':m.up?'#54efbe':'#ff857b'
+a.beginPath();a.moveTo(xx,yy);a.lineTo(xx,yy>54?yy-16:yy+16);a.strokeStyle=col;a.lineWidth=1.5;a.stroke()
+let top=yy>54?yy-16:yy+16
+a.fillStyle=col;a.beginPath();a.arc(xx,top,7,0,Math.PI*2);a.fill()
+a.textAlign='center';a.fillStyle='#111f32';a.fillText(m.num,xx,top+3.5)
+}
+a.fillStyle=price<300?'#ff7169':'#5cf5c5';a.beginPath();a.arc(263,Y(price),4,0,2*Math.PI);a.fill()
+if(!active){a.font='bold 15px Arial';a.textAlign='center';a.fillStyle='#cedbf4';a.fillText('Закрыто · '+price+' ₽',132,31)}
+a.restore()}
+function blocked(cash){
+if(bankrupt)return 'Торги закрыты'
+if(isDrill()){
+if(drillStep>=2)return 'Выполнено'
+if(level===4&&cash!==true||level===10&&cash!=='star'||(level===5||level===9)&&cash!==false)return 'Позже'
+if(level===9&&!drillStep)return 'Жди новость'
+}
+if(paused)return 'Пауза'
+if(studio)return 'Выйди из студии'
+if(!active)return mode==='settled'?'Сессия закрыта':'После стрижки'
+if(mode==='done')return 'Между раундами'
+if(cash==='star'&&concert>0)return 'В эфире '+Math.ceil(concert)+' с'
+if(cash===false&&shield>0)return 'Щит '+Math.ceil(shield)+' с'
+if(lockout>0)return 'Через '+(Math.ceil(lockout/speed*10)/10).toFixed(1).replace('.',',')+' с'
+if(cash===true&&!lots)return 'Побрей хомяка'
+if(cash===true&&price<(has(13)?260:270))return 'Слишком низкий курс'
+let cost=cash==='star'?150:cash||freeShield?0:90
+if(data.money<cost)return 'Не хватает '+(cost-data.money)+' ₽'
+return ''
+}
+function showState(id,cash){
+let why=blocked(cash),b=$(id),status=$(id+'State'),msg=why||(cash===true&&price<(has(13)?315:325)?'⚠ Ниже 300 ₽':'✓ Доступно')
+if(status.textContent!==msg){status.textContent=msg;b.disabled=!!why;b.title=why||(cash===true?'Продать один лот':cash==='star'?'Поднять курс':'Удержать курс')}
+}
+function quote(){
+incomePanel();showState('#star','star')
+$('#price').textContent=price+' ₽';$('#market').classList.toggle('red',price<300)
+showState('#buy',true);showState('#pr',false)
+$('#ticker').textContent=bankrupt?'Торги остановлены':!active?(mode==='settled'?'Торги завершены':'Курс заморожен до полной стрижки'):studio||mode==='done'||paused?'Торги на паузе':mode==='show'?'График замер на время анимации':price<300?'Верни 300 ₽ за '+Math.max(0,(5-under)/speed).toFixed(1)+' с':newsLife>0?news:'До границы '+(price-300)+' ₽'
+$('#session').textContent='Партия · '+served+' побрито · Рекорд '+data.record
+}
+function change(v,msg,voluntary=false){
+if(shield>0&&v<0&&!voluntary){v=0;msg='Пиар удержал курс'}
+let old=price;price=Math.max(245,Math.min(420,price+v));historyLine.push(price);if(historyLine.length>53){historyLine.shift();marks=marks.filter(m=>--m.i>=0)}
+if(price>=300)under=0
+if(old>=300&&price<300){beep(118,.4);comment('Коллеги, срочно включайте пиар! Времени в обрез!')}
+if(old<300&&price>=300)comment('Выдохнули. Запишите это как органический рост.')
+if(msg){news=msg;newsLife=2.2}
+plot();quote()
+}
+function support(cash){
+if(teaching||blocked(cash))return
+lockout=.45
+if(cash==='star'){
+data.money-=150;concert=10;starClock=0;comment('Шансонье в шляпе! Инвесторы достали шляпы.');quote()
+}else if(cash){
+if(price>=350)goalSale=true;let pay=salePrice();lots--;data.money+=pay;earned+=pay;divPaid+=pay;comment('Продали лот за '+pay+' ₽. Кто-нибудь видел график?')
+change(has(13)?-15:-25,'Продажа +'+pay+' ₽',true)
+}else{
+if(!freeShield)data.money-=90;freeShield=false;$('#pr').firstChild.textContent='Пиар за 90 ₽';shield=has(8)?11:8;comment('Всё под контролем. Пиар запущен!')
+change(Math.max(0,300-price),'Пиар держит курс')
+}
+beep(845,.16);hud();save()
+if(isDrill()){drillStep=level===9||level===10?2:3;lessonWait=elapsed+1.6
+bulletin(level===4?'Лот продан · +'+divPaid+' ₽':level===10?'Шансонье на сцене':'Защита включена',level===4?'Текущая цена '+price+' ₽':level===10?'Следи за ростом цены.':'Пиар защитит от негативной новости.','good');quote()}
+}
+$('#buy').onclick=()=>support(true);$('#pr').onclick=()=>support(false);$('#star').onclick=()=>support('star')
+function stopGame(loss){
+if(paused)return
+paused=true;freezeFast();bankrupt=loss;drag=false;prev=null
+if(loss){data.streak=0;save();beep(85,.8);comment('Плантации остаются. Торги закончились.')}
+$('#headline').textContent=loss?'NEOT • Торги остановлены':'Пауза'
+$('#details').textContent=loss?'Курс слишком долго был ниже 300 ₽. Побрито за партию — '+served+'. Серия сброшена. Деньги, прокачка и дипломы сохранены.':'Курс и хомяк замерли. Q — продать лот, W — пиар, E — нанять Шансонье. Таймеры идут в игровом времени.'
+if(level<11&&!loss)$('#details').textContent=chapters[level-1][1]
+$('#resume').textContent=loss?(level<13?'Повторить уровень':'Новая партия • 350 ₽'):'Продолжить';quote();modal.showModal()
+}
+$('#pause').onclick=()=>stopGame(false)
+modal.oncancel=e=>{e.preventDefault();if(!bankrupt)$('#resume').click()}
+$('#resume').onclick=()=>{modal.close();if(bankrupt){go(level,hard);comment('Новый листинг. Цена опять 350!')}paused=false;freezeFast();quote()}
+function marketStep(dt){if(isDrill()){drillTick(dt);return}
+lockout=Math.max(0,lockout-dt);if(!active||studio||mode==='done'||mode==='show'){quote();return}
+shield=Math.max(0,shield-dt)
+if(concert>0){starClock+=Math.min(concert,dt);concert=Math.max(0,concert-dt)
+if(starClock>=.999999){starClock-=1;change(has(9)?9:6,'Концерт • +'+(has(9)?9:6)+' ₽')}}
+newsLife-=dt;elapsed+=dt;timer+=dt;eventTick();marketUI()
+if(price<300){under+=dt;if(under>=5){stopGame(true);return}}
+if(elapsed>=tradingTime&&price>=300){endMarket();return}
+if(timer>=.85&&elapsed<tradingTime){
+timer-=.85
+momentum=momentum*.33+(rand()-.5)*17
+let delta=Math.round(momentum-.75-Math.min(1.6,served*.12))
+change(delta||1)
+}
+quote()
+}
+function broadcast(){
+if(!photo.naturalWidth)return
+hosts.drawImage(photo,0,photo.naturalHeight*.19,photo.naturalWidth,photo.naturalHeight*.61,0,0,420,150)
+let j=Math.floor(t/3)%2
+if(!paused&&t%3<1.6){hosts.fillStyle='#401d20';hosts.beginPath();hosts.ellipse(j?282:129,j?48:60,5,1+1.5*Math.abs(Math.sin(t*15)),0,0,Math.PI*2);hosts.fill()}
+}
+function plantation(){
+let h=Math.min(1,age*2.7)
+for(let d of [-1,1])at(410+d*273,446,()=>{
+c.scale(h,h);path('M-16 0 Q20 -120 -8 -233 L10 -233 Q46 -120 19 0Z','#ad633c',5)
+for(let k=0;k<8;k++)at(0,-222,()=>path('M0 0Q55 -74 127 14Q68 -8 0 0','#44b862',4),k*.785+.12*Math.sin(age*5+k))
+label('🍌',10,-163,68,ink)
+})
+for(let i=0;i<10;i++)at((i*179+54)%820,(age*295+i*123)%570-60,()=>label('🍌',0,0,39,ink),age*4+i)
+box(231,385,358,54,13,'#ffe45c',4);label('БАНАНЫ • +'+opening+' ₽ НА СТАРТЕ',410,420,22,ink)
+}
+
+const chapters=[
+['Первая стрижка','Зажми левую кнопку мыши или коснись хомяка и веди машинкой по шерсти. Заполни шкалу до 100%.',300,'💈'],
+['Хомяк на выход','Брей как обычно. Когда хомяк засомневается, остановись и дай ему хот-дог. В первый раз таймер подождёт.',500,'🌭'],
+['Стена доверия','Купи один из трёх дипломов. Каждый навсегда даёт свой бонус и 5% доверия. Чем выше доверие, тем позже хомяк побежит.',250,'🏅'],
+['Первый лот','За стрижку дают акции. Продай один лот кнопкой «Продать» или клавишей Q. Получишь рубли, но цена акции упадёт.',180,'📈'],
+['Спасти курс','Цена упала ниже 300 ₽. Нажми «Пиар» или W. За 90 ₽ он вернёт цену к 300 ₽ и защитит её от плохих новостей.',250,'🛡️'],
+['Запас копиума','При первом побеге дай хот-дог, чтобы получить копиум. При втором пообещай выкуп за 350 ₽. Каждая приманка работает раз за раунд.',350,'🧪'],
+['Своя машинка','Купи улучшение. Усилить можно лезвие, оплату за шерсть или время на ответ. Эти бонусы сохраняются между партиями.',250,'⚙️'],
+['Вода в кадре','Выбери воду. Когда бегунок попадёт в зелёную зону, нажми «Поставить воду». Затем вернись к стрижке. Промах тоже засчитывается.',350,'💧'],
+['Срочный выпуск','Дождись предупреждения об отчёте аналитиков и включи пиар до публикации. Защита отменит падение курса.',400,'📰'],
+['Концерт на АЗС','Нажми «Нанять Шансонье» или E. Концерт поднимает цену каждую секунду. Дождись роста до 350 ₽.',450,'🎩'],
+['Первая смена','Побрей хомяка и продержись до закрытия торгов. Если цена пробудет ниже 300 ₽ пять игровых секунд подряд, придётся повторить уровень.',600,'🏪'],
+['Операция «350»','Побрей хомяка, продай лот при цене от 350 ₽ и закрой торги не ниже 330 ₽. Следи за новостями и используй защиту.',1200,'🏆'],
+['Свободная игра','Стриги хомяков, покупай дипломы и торгуй. После каждой стрижки открывается новая сессия. Попробуй побить свой рекорд.',0,'♾️']]
+data.academy??={level:1,unlocked:1,completed:[]}
+const academy=data.academy
+let level=academy.level,teaching=false,lessonWait=0,drillStep=0,drillCover=false,allowCancel=false,bonusGranted=0
+const guide=$('#guide'),isDrill=()=>[4,5,9,10].includes(level)
+function coach(text){$('#mission').textContent=text}
+function configure(){
+let body=document.body
+for(let [cl,yes] of Object.entries({lesson:level<11,early:level<=2,buying:level===3||level===7,papers:level===3,gear:level===7,watering:level===8,drill:isDrill(),sellLesson:level===4,prLesson:level===5||level===9,starLesson:level===10,luring:false}))body.classList.toggle(cl,yes)
+$('#rank').textContent=level===13?'БЕЗ ОГРАНИЧЕНИЙ':'УРОВЕНЬ '+level+' / 12'+(academy.completed.includes(level)?'  ·  ПРОЙДЕН':'')
+$('#lessonName').textContent=chapters[level-1][0];coach(chapters[level-1][1])
+$('#route').innerHTML=chapters.slice(0,12).map((_,i)=>'<i class="'+(level===i+1?'here':academy.completed.includes(i+1)?'past':'')+'"></i>').join('')
+}
+function pop(icon,title,desc,action,cb,other='',alt=null){
+teaching=true;freezeFast();drag=false;prev=null;allowCancel=false
+$('#crest').textContent=icon;$('#guideTitle').textContent=title;$('#guideText').textContent=desc;$('#chapterList').innerHTML=''
+for(let [id,label,fn] of [['#primary',action,cb],['#secondary',other,alt]]){
+let b=$(id);b.textContent=label;b.hidden=!label;b.onclick=()=>{guide.close();teaching=false;freezeFast();if(fn)fn()}
+}
+if(!guide.open)guide.showModal()
+}
+function mapView(){
+let canBack=!teaching
+pop('🗺️','Карта смены','Пройдено '+academy.completed.length+' из 12. При смене уровня текущий раунд начнётся заново.',canBack?'Вернуться в игру':'Продолжить',canBack?null:()=>go(academy.unlocked),'Свободная игра',()=>go(13))
+allowCancel=canBack
+chapters.slice(0,12).forEach(([name],i)=>{
+let b=document.createElement('button');b.disabled=i+1>academy.unlocked;b.classList.toggle('current',i+1===level);b.textContent=(academy.completed.includes(i+1)?'✓ ':b.disabled?'🔒 ':'')+(i+1)+'. '+name;b.onclick=()=>{if(b.disabled)return;guide.close();teaching=false;go(i+1)};$('#chapterList').append(b)})
+}
+guide.oncancel=e=>{e.preventDefault();if(allowCancel)$('#primary').click()}
+$('#course').onclick=mapView
+function passed(message){
+if(teaching||level===13)return
+let reward=0,current=level
+if(!academy.completed.includes(current)){
+academy.completed.push(current);reward=chapters[current-1][2];data.money+=reward
+}
+academy.unlocked=Math.max(academy.unlocked,current+1);academy.level=current+1;save();hud();beep(980,.35)
+pop(current===12?'🏆':'⭐',current===12?'Кампания пройдена!':'Уровень '+current+' пройден',message+(reward?'\nНаграда +'+reward+' ₽':'')+'\nДальше — '+chapters[current][0]+'.',current===12?'Играть без ограничений':'Дальше · '+chapters[current][0],()=>go(current+1),'Карта уровней',mapView)
+}
+function retry(reason){pop('🐹','Ещё одна попытка',reason+'\nПокупки и деньги сохранены.','Повторить уровень',()=>go(level),'Карта уровней',mapView)}
+function shopLesson(){
+let gear=level===7,available=gear?data.u.slice(0,3).map((n,i)=>n<5?[90,140,75][i]*(n+1)**2:0):[0,1,2].map(i=>has(i)?0:1200+i*200)
+if(available.includes(0)){
+let b=$('#adopt');b.hidden=false;b.textContent=gear?'Зачесть имеющееся улучшение':'Зачесть купленный диплом'
+b.onclick=()=>passed(gear?'Улучшение уже работает.':'Диплом уже на стене. Бонус действует.')
+}else{
+let diff=Math.max(0,Math.max(...available)-data.money)
+if(diff){data.money+=diff;save();hud();coach(chapters[level-1][1]+' На покупку добавлено '+diff+' ₽.')}
+}
+}
+function go(n,extreme=false){
+hard=extreme&&n===13;data.hardMode=hard;hardStreak=0;hCop=0;fastFrozen=null;
+level=n;academy.level=n;save();teaching=false;paused=false;studio=false;lessonWait=0;drillStep=0;drillCover=false
+$('#adopt').hidden=true;$('#room').textContent='Зайти в студию';cv.style.cursor='none';configure();openMarket();reset()
+if(level===3||level===7){mode='shop';shopLesson();if(level===3)$('#info').textContent='Выбери один диплом. Его бонус останется и после проигрыша.'}
+if(isDrill())setupDrill()
+if(level===6)fuel(Math.max(0,25-data.cop))
+if(level===8)hint.textContent='Сначала выбери воду в блоке «Вода в кадре».'
+if(level===1)say('Начни с макушки!',6)
+if(level===11||level===12)comment('Белая рамка — любимая приманка. За неё заплатят ещё 150 ₽.')
+if(level===2)say('Только без резких движений!',4)
+if(level===11)pop('🏪','Самостоятельная смена','Все приманки теперь доступны. Белая рамка даёт +150 ₽. Если хомяк сбежит, получишь нового.\n\nПосле стрижки начнутся торги. Следи за предупреждениями и удержи цену от 300 ₽ до закрытия.','Начать смену',null)
+if(level===12)pop('🏆','Финал · Операция «350»','За 18 игровых секунд продай лот по цене от 350 ₽ и закрой торги не ниже 330 ₽.\n\nПродажа снижает курс даже при активном пиаре. Концерт помогает восстановить цену.','Начать финал',null)
+if(level<=10)comment(['Первый клиент. Держи машинку ровно!','На случай паники у нас есть сосиска.','Для доверия нужна солидная рамка.','Цена выше — выручка больше.','Пиар спасает от падения. Продажи по-прежнему снижают курс.','Копиум тратится на обещания.','Инвестируем в производство!','Дорогая вода — больше выручка.','Следи за обратным отсчётом!','Сейчас будет музыкальная пауза.'][level-1])
+window.scrollTo(0,0)
+}
+function setupDrill(){
+mode='trade';active=true;document.body.classList.add('trading')
+let initial=level===4?350:level===5?278:level===9?330:310
+price=initial;lots=1;marks=[];historyLine=Array.from({length:19},(_,i)=>Math.round(initial+(18-i)*(level===5?4:-1.6)+Math.sin(i*pi/3)*4))
+$('#clock').textContent='Учебные торги';$('#clock').style.cssText=''
+if(level===5||level===9||level===10){data.money=Math.max(data.money,level===10?150:90);save()}
+let titles={4:['Цена одного лота — '+salePrice()+' ₽','При продаже курс потеряет '+(has(13)?15:25)+' ₽.'],5:['Цена ниже критической','В учебном режиме таймер проигрыша остановлен.'],9:['Аналитики готовят отчёт','Сначала дождись анонса. Мы остановим время перед ударом.'],10:['Выход на сцену','Концерт стоит 150 ₽ и длится 10 игровых секунд.']}
+bulletin(...titles[level],level===5?'bad':'');plot();hud();quote()
+}
+function drillTick(dt){
+if(!active)return
+elapsed+=dt
+if(level===9&&drillStep===0&&elapsed>=1.35){
+drillStep=1;bulletin('▼ Независимые аналитики снизили оценку','Без защиты курс упадёт на 42 ₽. Нажми W.','bad');beep(310,.25);coach('Включи пиар сейчас. До твоего ответа цена останется на месте.')
+}
+if(level===9&&drillStep===2&&elapsed>=lessonWait){
+drillStep=3;let old=price;change(-42,'Пиар удержал курс');drillCover=old===price;bulletin('Щит сработал','Аналитики выпустили отчёт. Курс остался на месте.','good');lessonWait=elapsed+1.6
+}
+if(level===10&&concert>0){starClock+=dt;concert=Math.max(0,concert-dt);if(starClock>=1){starClock--;change(has(9)?9:6,'Концерт');if(price>=350){drillStep=3;concert=0;lessonWait=elapsed+1}}}
+if(drillStep===3&&elapsed>=lessonWait)passed({4:'Лот продан. На счёт поступило '+divPaid+' ₽. Курс снизился до '+price+' ₽.',5:'Курс спасён. В обычных торгах у тебя пять игровых секунд, чтобы вернуться к 300 ₽.',9:'Пиар отменил падение на 42 ₽. Продажа своих акций всё равно снижает курс.',10:'Курс вырос с 310 до '+price+' ₽. В реальном раунде можно сочетать концерт с пиаром.'}[level])
+quote()
+}
+function allowedLure(i){
+if(level>=11)return true
+if(mode!=='run')return false
+if(level===2)return i===0
+if(level===6)return i===(stage===1?0:1)
+if(level===8)return [0,1,2].includes(i)
+return false
+}
+
+let hard=false,hCop=0,boosted=false,fastEnd=0,fastWindow=0,fastFrozen=null,badUntil=0,hardStreak=0
+data.hardBest??=0
+const copNow=()=>hard?hCop:data.cop
+function fastLeft(){return Math.max(0,fastEnd-(fastFrozen??performance.now()))}
+function freezeFast(){
+if(!hard||mode!=='run')return
+if(teaching||paused||document.hidden){fastFrozen??=performance.now()}
+else if(fastFrozen!==null){fastEnd+=performance.now()-fastFrozen;fastFrozen=null}
+}
+document.addEventListener('visibilitychange',freezeFast)
+function hardPick(){
+const pool=offers.map((_,i)=>i).filter(i=>!used[i])
+const expensive=pool.filter(i=>offers[i][2]>hCop)
+const choices=expensive.length&&(stage===0||rand()<.75)?expensive:pool
+return choices[Math.floor(rand()*choices.length)]
+}
+function refill(){
+if(!hard||mode!=='run'||paused||teaching||boosted)return
+if(!fastLeft()){finish(false);return}
+boosted=true;fuel(25);buttons();beep(990)
+}
+$('#refill').onclick=refill
+function hardUI(){
+document.body.classList.toggle('hard',hard)
+$('#hardMode').textContent=hard?'Обычный режим':'🔥 Хард'
+$('#hardMode').disabled=false
+if(hard){
+$('#rank').textContent='ХАРД  •  СЕРИЯ '+hardStreak+'  •  РЕКОРД '+data.hardBest
+$('#lessonName').textContent='Без подсказок'
+coach('Угадай желание по реплике и нажми 1–9 или 0. Мало копиума? R даёт +25 вместо бонуса. Ошибка отнимает 0,35 с.')
+}
+}
+$('#hardMode').onclick=()=>{
+if(paused||teaching)return
+if(hard){go(data.beforeHard??13);return}
+pop('🔥','Хард · Без подсказок','От 1 до 2 секунд на ответ. Белой рамки нет, замедление и улучшения времени не помогают. Хомяк принимает только то, что попросил.\n\nНачинаешь с нулём копиума. Нажми R для +25 и сразу выбери ответ. Без R за точный ответ получишь 300 ₽. Радиус до бонусов ограничен 49 пикселями, хот-дог даёт +35%.\n\nТекущий раунд начнётся заново. Дипломы, деньги и прогресс обучения сохранятся.','Играть на харде',()=>{data.beforeHard=level;go(13,true)},'Отмена',null)
+}
+
+go(academy.level,!!data.hardMode)
+let last=performance.now()
+function frame(now){
+freezeFast();let dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden||paused||teaching){requestAnimationFrame(frame);return}
+dt*=speed;t+=dt;updateScene(dt);broadcast();marketStep(dt);if(paused){requestAnimationFrame(frame);return}
+if(studio){studioView();requestAnimationFrame(frame);return}
+if(mode==='shop'){requestAnimationFrame(frame);return}
+if(mode==='trade'||mode==='settled'){requestAnimationFrame(frame);return}
+c.drawImage(bg,0,0,820,480)
+y=265+Math.sin(t*3)*3
+if(mode==='run'&&(level===2||level===6)){
+x=410+dir*68*smooth((t-start)/.65);hint.textContent=want===0?'Нажми 1 или дай хот-дог кнопкой внизу':'Нажми 2 или выбери выкуп по 350 ₽'
+}else if(mode==='run'){
+let left=hard?fastLeft():0;let k=hard?1-left/fastWindow:Math.min(1,(t-start)/duration);$('#escape').style.transform='scaleX('+(1-k)+')';x=runX+dir*(k**2.25*370+Math.sin(t*10)*4);y+=Math.sin(t*10)*5;if(!hard)hint.textContent='Убегает! Белая рамка даёт +150 ₽  •  '+Math.max(0,(deadline-t)/speed).toFixed(1)+' с'
+if(hard){hint.textContent=(performance.now()<badUntil?'Промах −0,35 с':hCop<offers[want][2]?'Не хватает копиума! Жми R':'Угадай желание · 1–9 или 0')+'  •  '+(left/1000).toFixed(2)+' с'}
+if(hard?left<=0:t>=deadline)finish(false)}
+if(mode==='done'&&t>=deadline){
+if(level<11){if(pct===100)passed('Стрижка завершена. Заработано '+earned+' ₽.'+(level===8?' Дальше учимся защищаться от новостей.':''));else retry('Хомяк сбежал. Нажми подсвеченную кнопку, пока не закончилась жёлтая полоска.');requestAnimationFrame(frame);return}
+if(pct===100){enterMarket();requestAnimationFrame(frame);return}else reset()}
+if(mode==='done'&&pct<100)x+=dir*dt*450
+at(x,y,hamster,mode==='run'?Math.sin(t*10)*.06:0)
+for(let p of particles){p.vy+=850*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;oval(p.x,p.y,7,4,p.col,0,p.life*15)}
+particles=particles.filter(p=>p.life>0)
+if(mode==='show')effect()
+if(until>t&&act!==3){let w=Math.max(240,phrase.length*12+30);at(Math.max(w/2+8,Math.min(812-w/2,x)),14,()=>{box(-w/2,0,w,55,19,'#fffcec',4);path('M-13 53L-5 70L14 53','#fffcec',4);label(phrase,0,36,22,ink)})}
+if(mode==='play'&&(wide||triple||noEscape||insured||freeShield||opening)){
+let badges=[wide?(hard?'Лезвие +35%':'Лезвие ×2'):'',triple?'Доход ×3':'',noEscape?'−1 побег':'',insured?'Страховка':'',freeShield?'Пиар':'',opening?'+'+opening+' ₽':''].filter(Boolean).join('   •   ')
+box(120,442,580,34,13,'#152743');label(badges,410,465,19,'#ffde70')}
+if(mode==='play'&&pct>=82){for(let p of points)if(!p.cut){let z=3+Math.sin(t*5+p.u*.03);oval(x+p.u,y+p.v,z,z,'#fff8a8',1)}}
+if(mode==='play'){if(water)at(734,455,()=>bottle(water));if(level===1&&!pct&&!mouse){let demo=Math.sin(t*1.9);for(let z=-90;z<=90;z+=15)oval(x+z,y-120+z*z/260,4,4,'#fffada',1);at(x+demo*90,y-120+demo*demo*31,clip,-.48)}else if(mouse)at(mouse.a,mouse.h,clip,-.36);else if(!pct)at(557,310+Math.sin(t*3)*14,clip,-.53)}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script></html>
+

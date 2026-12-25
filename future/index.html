@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Будущее после делистинга (2027–2030) — Неофициальный мемориал ПАО «ЕвроТранс» (EUTR)</title>
+  <meta name="description" content="Неофициальный сатирический прогноз: что будет с АЗС Трасса, 77,1 млрд чистого долга, держателями облигаций и подмосковными бананами после делистинга ПАО ЕвроТранс.">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="canonical" href="https://eutr.uk/future/">
+
+  <meta property="og:title" content="Посмертная хроника: Что ждёт ЕвроТранс в 2027–2030 годах">
+  <meta property="og:description" content="Конкурсная масса, перекраска АЗС, дело № А41-105936/2026 и судьба держателей облигаций.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eutr.uk/future/">
+  <meta property="og:image" content="https://eutr.uk/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Посмертная хроника: Что ждёт ЕвроТранс в 2027–2030 годах">
+  <meta name="twitter:description" content="Конкурсная масса, перекраска АЗС, дело № А41-105936/2026 и судьба держателей облигаций.">
+  <meta name="twitter:image" content="https://eutr.uk/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Будущее после делистинга (2027–2030) — Неофициальный мемориал EUTR",
+    "url": "https://eutr.uk/future/",
+    "inLanguage": "ru"
+  }
+  </script>
+
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="../favicon120.png">
+  <link rel="shortcut icon" href="../favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: #131318;
+      --bg-card-hover: #1b1b22;
+      --gold: #d4af37;
+      --gold-bright: #f3cf55;
+      --gold-dark: #8c7322;
+      --red-down: #ff334b;
+      --candle-glow: #ff9d2e;
+      --green-hope: #38c172;
+      --text-main: #e2e2e8;
+      --text-muted: #8b8b9e;
+      --border: #262633;
+      --border-gold: #d4af3744;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, #1c1224 0%, transparent 60%),
+        radial-gradient(circle at 15% 40%, #161208 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, #1a0808 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top Ticker Bar */
+    .top-mourning-bar {
+      background: #000000ee;
+      border-bottom: 1px solid #332200;
+      padding: 10px 0;
+      font-size: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .ticker-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .ticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .cross-icon {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .ticker-stat {
+      color: var(--text-muted);
+    }
+    .ticker-stat span {
+      color: var(--red-down);
+      font-weight: 700;
+    }
+    .back-link-top {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 12px;
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.08);
+      transition: all 0.2s;
+    }
+    .back-link-top:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+    }
+
+    /* Hero */
+    .future-hero {
+      text-align: center;
+      padding: 60px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .memorial-ribbon {
+      display: inline-block;
+      padding: 6px 26px;
+      background: #141418;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.1);
+    }
+    .future-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.8vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #ffffff 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+    .future-hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      text-align: center;
+      margin: 60px 0 10px;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      font-size: 0.95rem;
+    }
+
+    /* Forecast Illustrated Cards */
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+    .forecast-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .forecast-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .art-frame {
+      background: #0d0d12;
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .art-frame svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .phase-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+    }
+    .phase-tag.red {
+      background: rgba(255, 51, 75, 0.12);
+      color: #ff7582;
+      border-color: rgba(255, 51, 75, 0.35);
+    }
+    .card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .card-body p {
+      color: #b7b7c7;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+    .verdict-box {
+      margin-top: auto;
+      background: #0d0d12;
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .verdict-box strong {
+      color: var(--gold-bright);
+    }
+
+    /* Interactive Bankruptcy Queue Simulator */
+    .queue-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 30px;
+      margin: 30px auto 50px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+    .queue-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .btn-role {
+      background: #1a1a22;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-role:hover {
+      border-color: var(--gold);
+    }
+    .btn-role.active {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .queue-result {
+      background: #0c0c10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .queue-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .q-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 90px;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .q-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+    .q-bar-bg {
+      height: 12px;
+      background: #1a1a22;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .q-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.5s ease;
+    }
+    .q-val {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    /* Post-Market Timeline 2027-2030 */
+    .timeline-future {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto 60px;
+      padding-left: 32px;
+      border-left: 2px dashed #3a2e18;
+    }
+    .tf-item {
+      position: relative;
+      margin-bottom: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .tf-item::before {
+      content: '🕯';
+      position: absolute;
+      left: -44px;
+      top: 18px;
+      width: 24px;
+      height: 24px;
+      background: var(--bg-dark);
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+    .tf-date {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .tf-item h4 {
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .tf-item p {
+      color: #b4b4c4;
+      font-size: 0.92rem;
+    }
+
+    /* Survival Guide */
+    .survival-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 60px;
+    }
+    .survival-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .survival-card .icon {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+    .survival-card h4 {
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+    .survival-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Bottom CTA */
+    .bottom-nav {
+      text-align: center;
+      margin: 20px 0 60px;
+    }
+    .btn-ritual {
+      background: linear-gradient(180deg, #1d1d26 0%, #14141b 100%);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+    .btn-ritual:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.22);
+    }
+
+    footer.memorial-footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .footer-disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .fx-settings-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 22px;
+      z-index: 1001;
+    }
+    .fx-gear-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #14141b;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .fx-gear-btn:hover { transform: rotate(30deg); border-color: var(--gold-bright); }
+    .fx-popover {
+      position: absolute;
+      bottom: 54px;
+      right: 0;
+      width: 240px;
+      background: #14141b;
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+      display: none;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+    .fx-popover.open { display: block; }
+    .fx-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .fx-toggle-row input { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; }
+
+    html { scroll-behavior: smooth; }
+    sub.ref {
+      font-size: 0.72em;
+      line-height: 0;
+      vertical-align: sub;
+      margin-left: 1px;
+      font-weight: 600;
+      font-style: normal;
+    }
+    sub.ref a {
+      color: var(--gold);
+      text-decoration: none;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+    sub.ref a:hover {
+      color: var(--gold-bright);
+      background-color: rgba(212, 175, 55, 0.16);
+      text-decoration: underline;
+    }
+    .references-box {
+      max-width: 900px;
+      margin: 48px auto 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+    }
+    .references-list {
+      list-style: decimal;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .references-list li {
+      padding: 6px 10px;
+      border-radius: 6px;
+      line-height: 1.5;
+      transition: background-color 0.3s;
+    }
+    .references-list li:target {
+      background-color: rgba(212, 175, 55, 0.12);
+      color: var(--text-main);
+    }
+    .references-list a.ref-link {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(212, 175, 55, 0.5);
+    }
+    .references-list a.ref-link:hover {
+      color: var(--gold-bright);
+      border-bottom-style: solid;
+    }
+    .references-list .ref-meta {
+      color: #6f6f85;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Sticky Top Bar -->
+  <div class="top-mourning-bar">
+    <div class="container ticker-wrap">
+      <div class="ticker-badge">
+        <span class="cross-icon">🔮</span>
+        <span>EUTR: ЖИЗНЬ ПОСЛЕ ДЕЛИСТИНГА (2027–2030)</span>
+      </div>
+      <div class="ticker-stat">MOEX: <span id="moex-top-price">~5.55 ₽ (-97.78%)</span></div>
+      <div class="ticker-stat">Статус активов: <span>ИЗЪЯТЫ ЛИЗИНГОМ</span></div>
+      <div class="ticker-stat">Шанс на купоны: <span>~0,00%</span></div>
+      <a href="https://eutr.uk/" class="back-link-top">← Вернуться к Алтарю</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="future-hero">
+    <div class="container">
+      <div class="memorial-ribbon">ПРОГНОЗ ПОТУСТОРОННЕГО БЫТИЯ • 2027–2030</div>
+      <h1>Что будет после ухода «ЕвроТранса» с биржи?</h1>
+      <p>
+        30 декабря 2026 года акции EUTR прощаются со стаканом Мосбиржи<sub class="ref"><a href="#ref-1">[1]</a></sub>. Но сериал на этом не заканчивается:
+        впереди — суд 24 мая 2027 года<sub class="ref"><a href="#ref-2">[2]</a></sub>, перекраска 57 заправок<sub class="ref"><a href="#ref-3">[3]</a></sub>, борьба за нефтебазу и великая битва 300 000 инвесторов за дырку от бублика.
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <h2 class="section-title">Четыре всадника постапокалипсиса EUTR</h2>
+    <p class="section-subtitle">Художественная реконструкция ближайшего будущего на основе реальных судебных исков и схем лизинга</p>
+
+    <div class="forecast-grid">
+
+      <!-- Card 1: Gas Stations Rebrand -->
+      <article class="forecast-card">
+        <div class="art-frame">
+          <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Иллюстрация перекраски АЗС Трасса">
+            <rect width="420" height="230" fill="#101118"/>
+            <!-- Night sky stars -->
+            <circle cx="40" cy="30" r="1.2" fill="#d4af37" opacity="0.6"/>
+            <circle cx="110" cy="20" r="1" fill="#fff" opacity="0.4"/>
+            <circle cx="350" cy="35" r="1.4" fill="#d4af37" opacity="0.5"/>
+            <circle cx="390" cy="60" r="1" fill="#fff" opacity="0.4"/>
+            <!-- Ground -->
+            <rect x="0" y="185" width="420" height="45" fill="#191922"/>
+            <line x1="0" y1="185" x2="420" y2="185" stroke="#333344" stroke-width="2"/>
+            <!-- Gas station canopy -->
+            <rect x="65" y="70" width="290" height="28" rx="4" fill="#232330" stroke="#45455a" stroke-width="2"/>
+            <!-- Crossed out TRASSA -->
+            <text x="135" y="89" fill="#6b6b7d" font-family="Inter, sans-serif" font-size="14" font-weight="800" text-decoration="line-through">АЗС «ТРАССА»</text>
+            <!-- Banner over it -->
+            <rect x="225" y="65" width="138" height="36" rx="4" fill="#1f3b73" stroke="#5b8def" stroke-width="1.5" transform="rotate(-3 290 83)"/>
+            <text x="294" y="81" fill="#ffffff" font-family="Inter, sans-serif" font-size="9" font-weight="800" text-anchor="middle" transform="rotate(-3 290 83)">СОБСТВЕННОСТЬ</text>
+            <text x="294" y="93" fill="#9ec0ff" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" transform="rotate(-3 290 83)">ГПБ ЛИЗИНГ / ВИНК</text>
+            <!-- Pillars -->
+            <rect x="95" y="98" width="14" height="87" fill="#2b2b38"/>
+            <rect x="310" y="98" width="14" height="87" fill="#2b2b38"/>
+            <!-- Fuel pumps -->
+            <rect x="155" y="132" width="28" height="53" rx="3" fill="#1e1e29" stroke="#d4af37" stroke-width="1.2"/>
+            <rect x="160" y="138" width="18" height="14" fill="#2b0b0e"/>
+            <text x="169" y="148" fill="#ff4d63" font-family="monospace" font-size="7.5" text-anchor="middle">0.00</text>
+            <rect x="235" y="132" width="28" height="53" rx="3" fill="#1e1e29" stroke="#d4af37" stroke-width="1.2"/>
+            <rect x="240" y="138" width="18" height="14" fill="#2b0b0e"/>
+            <text x="249" y="148" fill="#ff4d63" font-family="monospace" font-size="7.5" text-anchor="middle">SOLD</text>
+            <!-- Tape across station -->
+            <line x1="60" y1="150" x2="360" y2="165" stroke="#ff334b" stroke-width="4" stroke-dasharray="10 6"/>
+            <!-- Sad investor stickman -->
+            <circle cx="38" cy="145" r="8" fill="none" stroke="#8b8b9e" stroke-width="2"/>
+            <line x1="38" y1="153" x2="38" y2="173" stroke="#8b8b9e" stroke-width="2"/>
+            <line x1="38" y1="160" x2="28" y2="168" stroke="#8b8b9e" stroke-width="2"/>
+            <line x1="38" y1="160" x2="48" y2="168" stroke="#8b8b9e" stroke-width="2"/>
+            <line x1="38" y1="173" x2="31" y2="185" stroke="#8b8b9e" stroke-width="2"/>
+            <line x1="38" y1="173" x2="45" y2="185" stroke="#8b8b9e" stroke-width="2"/>
+            <text x="38" y="130" fill="#8b8b9e" font-family="Inter, sans-serif" font-size="8" text-anchor="middle">«Где мои купоны?»</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="phase-tag">Весна — Лето 2027</span>
+          <h3>57 АЗС меняют вывеску без тебя</h3>
+          <p>
+            Так как станции ещё в 2022 году были проданы по схеме возвратного лизинга, АО «Газпромбанк Лизинг» спокойно забирает все 57 АЗС целиком<sub class="ref"><a href="#ref-3">[3]</a></sub> и продаёт их крупной ВИНК (Роснефти, Лукойлу или Газпромнефти).
+          </p>
+          <div class="verdict-box">
+            <strong>Итог для инвестора:</strong> ты снова заправляешься на той же колонке на трассе, но френч-дог уже не приносит «дивидендов». Выручка идёт новому хозяину, а не в конкурсную массу.
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Banana Greenhouses -->
+      <article class="forecast-card">
+        <div class="art-frame">
+          <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Иллюстрация подмосковных банановых теплиц">
+            <rect width="420" height="230" fill="#0f1314"/>
+            <!-- Snow/frost ground -->
+            <rect x="0" y="180" width="420" height="50" fill="#182024"/>
+            <!-- Gas turbine 138 MW -->
+            <rect x="25" y="105" width="95" height="75" rx="6" fill="#262833" stroke="#55586e" stroke-width="2"/>
+            <rect x="42" y="55" width="16" height="50" fill="#323544"/>
+            <rect x="75" y="65" width="16" height="40" fill="#323544"/>
+            <!-- Smoke -->
+            <circle cx="50" cy="40" r="10" fill="#4b4e63" opacity="0.45"/>
+            <circle cx="62" cy="26" r="13" fill="#4b4e63" opacity="0.3"/>
+            <text x="72" y="145" fill="#d4af37" font-family="Inter, sans-serif" font-size="10" font-weight="800" text-anchor="middle">138 МВт</text>
+            <text x="72" y="158" fill="#8b8b9e" font-family="Inter, sans-serif" font-size="8" text-anchor="middle">ТУРБИНА</text>
+            <!-- Pipe to greenhouse -->
+            <path d="M120 150 L155 150" stroke="#ff9d2e" stroke-width="6"/>
+            <!-- Greenhouse dome -->
+            <path d="M155 180 L155 100 Q265 35 375 100 L375 180 Z" fill="rgba(56, 193, 114, 0.1)" stroke="#4d7c63" stroke-width="2"/>
+            <line x1="210" y1="73" x2="210" y2="180" stroke="#2f4a3c" stroke-width="1"/>
+            <line x1="265" y1="67" x2="265" y2="180" stroke="#2f4a3c" stroke-width="1"/>
+            <line x1="320" y1="73" x2="320" y2="180" stroke="#2f4a3c" stroke-width="1"/>
+            <!-- Banana palm inside -->
+            <path d="M265 180 Q262 135 268 105" stroke="#5c4827" stroke-width="6" fill="none"/>
+            <path d="M268 105 Q235 90 220 115" stroke="#38c172" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M268 105 Q298 88 315 112" stroke="#38c172" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M268 105 Q265 78 245 82" stroke="#38c172" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Yellow bananas -->
+            <path d="M254 115 Q248 127 256 132" stroke="#f3cf55" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M260 115 Q255 128 263 133" stroke="#f3cf55" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Bailiff seal -->
+            <rect x="215" y="135" width="105" height="30" rx="4" fill="#3a0d14" stroke="#ff334b" stroke-width="1.5" transform="rotate(-6 267 150)"/>
+            <text x="267" y="149" fill="#ff7582" font-family="Inter, sans-serif" font-size="8.5" font-weight="800" text-anchor="middle" transform="rotate(-6 267 150)">АРЕСТ ФССП</text>
+            <text x="267" y="160" fill="#fff" font-family="Inter, sans-serif" font-size="7.5" text-anchor="middle" transform="rotate(-6 267 150)">ЗА ДОЛГ 77,1 МЛРД ₽</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="phase-tag">2027–2028</span>
+          <h3>Судьба подмосковных бананов и 138 МВт</h3>
+          <p>
+            Амбициозный проект руководства — 5 гектаров подмосковных банановых теплиц, согретых собственной газовой турбиной на 138 МВт<sub class="ref"><a href="#ref-4">[4]</a></sub>, — переходит в разряд городского фольклора и мемов.
+          </p>
+          <div class="verdict-box">
+            <strong>Прогноз:</strong> Минэнерго забирает энергомощности и нефтебазу под внешнее управление по Указу № 604, а вместо 100 млн ₽ прибыли в год от бананов остаётся только подмосковный борщевик.
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: May 24, 2027 Court -->
+      <article class="forecast-card">
+        <div class="art-frame">
+          <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Иллюстрация суда 24 мая 2027 года">
+            <rect width="420" height="230" fill="#121016"/>
+            <!-- Scales of Justice tilted heavily -->
+            <rect x="198" y="185" width="24" height="12" fill="#8c7322"/>
+            <rect x="207" y="55" width="6" height="130" fill="#d4af37"/>
+            <!-- Tilted beam -->
+            <line x1="90" y1="100" x2="330" y2="48" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+            <!-- Left heavy pan (Debts 32.7B) -->
+            <line x1="95" y1="99" x2="72" y2="145" stroke="#8c7322" stroke-width="1.5"/>
+            <line x1="95" y1="99" x2="118" y2="145" stroke="#8c7322" stroke-width="1.5"/>
+            <path d="M62 145 Q95 162 128 145 Z" fill="#2a2212" stroke="#d4af37" stroke-width="1.5"/>
+            <rect x="68" y="118" width="54" height="27" rx="3" fill="#4a1019" stroke="#ff334b" stroke-width="1.2"/>
+            <text x="95" y="131" fill="#ff7582" font-family="Inter, sans-serif" font-size="8.5" font-weight="800" text-anchor="middle">ИСКОВ НА</text>
+            <text x="95" y="141" fill="#fff" font-family="Inter, sans-serif" font-size="8" font-weight="700" text-anchor="middle">77+ МЛРД ₽</text>
+            <!-- Right light pan (Assets) -->
+            <line x1="325" y1="49" x2="302" y2="95" stroke="#8c7322" stroke-width="1.5"/>
+            <line x1="325" y1="49" x2="348" y2="95" stroke="#8c7322" stroke-width="1.5"/>
+            <path d="M292 95 Q325 112 358 95 Z" fill="#2a2212" stroke="#d4af37" stroke-width="1.5"/>
+            <!-- Empty coffee cup on right pan -->
+            <polygon points="318,80 332,80 330,94 320,94" fill="#e2e2e8"/>
+            <text x="325" y="128" fill="#8b8b9e" font-family="Inter, sans-serif" font-size="8.5" text-anchor="middle">Конкурсная масса:</text>
+            <text x="325" y="140" fill="#d4af37" font-family="Inter, sans-serif" font-size="9" font-weight="700" text-anchor="middle">1 пустой стаканчик</text>
+            <text x="210" y="216" fill="#6b6b7d" font-family="Inter, sans-serif" font-size="9.5" text-anchor="middle">Арбитражный суд МО • 24 мая 2027 г.</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="phase-tag red">24 мая 2027 и далее</span>
+          <h3>Большая битва за пустую кассу</h3>
+          <p>
+            На суде по существу к очереди выстраиваются: Прокуратура МО (долги по зарплате 167,5 млн ₽)<sub class="ref"><a href="#ref-5">[5]</a></sub>, ФНС, Сбербанк<sub class="ref"><a href="#ref-2">[2]</a></sub>, «Ак Барс» (&gt;2 млрд ₽)<sub class="ref"><a href="#ref-6">[6]</a></sub>, банк «Россия» и «Фьюел Менеджмент АЗС» с исками на 10+ млрд ₽<sub class="ref"><a href="#ref-7">[7]</a></sub>.
+          </p>
+          <div class="verdict-box">
+            <strong>Прогноз выплат:</strong> держатели биржевых бондов и ЦФА в 3-й очереди делят остатки офисной мебели и старых бензовозов — от <strong>0,00 ₽</strong> до <strong>0,03 ₽</strong> за бумагу номиналом 1000 ₽.
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Family Relic -->
+      <article class="forecast-card">
+        <div class="art-frame">
+          <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Иллюстрация семейной реликвии акций EUTR">
+            <rect width="420" height="230" fill="#131012"/>
+            <!-- Wall frame -->
+            <rect x="115" y="25" width="190" height="135" rx="6" fill="#1b1510" stroke="#d4af37" stroke-width="5"/>
+            <rect x="125" y="35" width="170" height="115" fill="#f3ecd8"/>
+            <!-- Certificate content -->
+            <text x="210" y="56" fill="#2c2212" font-family="Cinzel, serif" font-size="11" font-weight="800" text-anchor="middle">СЕРТИФИКАТ АКЦИЙ</text>
+            <text x="210" y="72" fill="#8b1e2b" font-family="Playfair Display, serif" font-size="14" font-weight="800" text-anchor="middle">ПАО «ЕвроТранс»</text>
+            <line x1="145" y1="80" x2="275" y2="80" stroke="#b89b5e" stroke-width="1"/>
+            <text x="210" y="96" fill="#4a3f2d" font-family="Inter, sans-serif" font-size="8.5" text-anchor="middle">Куплено на IPO: 250,00 ₽</text>
+            <text x="210" y="110" fill="#4a3f2d" font-family="Inter, sans-serif" font-size="8.5" text-anchor="middle">Делистинг: 30.12.2026</text>
+            <!-- Red stamp -->
+            <circle cx="255" cy="126" r="18" fill="none" stroke="#c82333" stroke-width="2" opacity="0.8"/>
+            <text x="255" y="129" fill="#c82333" font-family="Inter, sans-serif" font-size="8" font-weight="900" text-anchor="middle" transform="rotate(-15 255 129)">ФАНТИК</text>
+            <!-- Grandpa & grandson dialogue -->
+            <text x="210" y="185" fill="#e2e2e8" font-family="Inter, sans-serif" font-size="9.5" font-style="italic" text-anchor="middle">«Внучек, эта бумага научила деда читать</text>
+            <text x="210" y="199" fill="#d4af37" font-family="Inter, sans-serif" font-size="9.5" font-style="italic" text-anchor="middle">отчётность до нажатия кнопки Купить...»</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="phase-tag">2028–2030</span>
+          <h3>Вечный памятник в брокерском отчёте</h3>
+          <p>
+            После принудительного делистинга акции превращаются в неликвидные записи в депозитарии. Продать их на внебиржевом рынке (ОТС) можно разве что за пару рублей коллекционерам финансовых катастроф.
+          </p>
+          <div class="verdict-box">
+            <strong>Духовная ценность:</strong> зато теперь у 300 000 россиян есть железный иммунитет к фразам «дивидендная доходность 25%» и «отчёт без оговорок».
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Interactive Queue Simulator -->
+    <h2 class="section-title">Симулятор очереди в конкурсную массу</h2>
+    <p class="section-subtitle">Выбери, кто ты в деле о банкротстве ПАО «ЕвроТранс», и посмотри, сколько реальных денег тебе достанется</p>
+
+    <div class="queue-box">
+      <div class="queue-controls">
+        <button class="btn-role active" onclick="selectRole('bondholder', this)">😭 Держатель облигаций / ЦФА</button>
+        <button class="btn-role" onclick="selectRole('shareholder', this)">🤡 Акционер (брал по 250 ₽)</button>
+        <button class="btn-role" onclick="selectRole('employee', this)">👷 Сотрудник АЗС (зарплата)</button>
+        <button class="btn-role" onclick="selectRole('gpb', this)">🏦 Газпромбанк Лизинг</button>
+      </div>
+
+      <div class="queue-result" id="queue-result">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Future Timeline -->
+    <h2 class="section-title">Дорожная карта в никуда (2026–2030)</h2>
+    <p class="section-subtitle">Реалистичный сценарий развития событий на основе текущего статуса дел</p>
+
+    <div class="timeline-future">
+      <div class="tf-item">
+        <div class="tf-date">30 декабря 2026<sub class="ref"><a href="#ref-1">[1]</a></sub></div>
+        <h4>Финальный звонок: Делистинг с Мосбиржи</h4>
+        <p>Последний день, когда тикер EUTR можно увидеть в терминале. Стакан исчезает, шорты принудительно закрыты, бумага уходит в небытие внебиржевого пространства аккурат под бой курантов.</p>
+      </div>
+      <div class="tf-item">
+        <div class="tf-date">Февраль — Апрель 2027</div>
+        <h4>Полная перекраска сети и смена собственника нефтебазы</h4>
+        <p>Пока временный управляющий пересчитывает скрепки в офисе, Газпромбанк Лизинг передаёт 57 АЗС профильной нефтяной компании, а Минэнерго закрепляет нефтебазу и бензовозы за крупной ВИНК.</p>
+      </div>
+      <div class="tf-item">
+        <div class="tf-date">24 мая 2027</div>
+        <h4>Суд по существу: переход в конкурсное производство</h4>
+        <p>Арбитражный суд МО признаёт то, что и так очевидно: спасать нечего. Вводится конкурсное производство. Кредиторы начинают многолетнюю возню вокруг своп-сделок с «Фьюел Менеджмент АЗС» и субсидиарной ответственности менеджмента.</p>
+      </div>
+      <div class="tf-item">
+        <div class="tf-date">2028–2029</div>
+        <h4>Приговор по уголовному делу и «субсидиарка»</h4>
+        <p>Суд выносит вердикт по делу о хищении топлива по госконтрактам для полиции<sub class="ref"><a href="#ref-8">[8]</a></sub>. Арбитраж пытается взыскать десятки миллиардов с арестованных 61% акций и личного имущества топ-менеджеров — капля в море против 77 млрд ₽ долга<sub class="ref"><a href="#ref-10">[10]</a></sub>.</p>
+      </div>
+      <div class="tf-item">
+        <div class="tf-date">2030</div>
+        <h4>Исключение из ЕГРЮЛ и памятник в учебниках</h4>
+        <p>Кейс «ЕвроТранса» официально входит в учебники по корпоративным финансам рядом с МММ и «Открытием» как эталонный пример переноса банковского риска на 300 000 частных инвесторов.</p>
+      </div>
+    </div>
+
+    <!-- What remains for investors -->
+    <h2 class="section-title">Что остаётся делать выжившему инвестору?</h2>
+    <p class="section-subtitle">Практические (и слегка горькие) выводы из этой истории</p>
+
+    <div class="survival-grid">
+      <div class="survival-card">
+        <div class="icon">📑</div>
+        <h4>Сальдирование убытка</h4>
+        <p>Если успел зафиксировать убыток до делистинга 30.12.2026 — он уменьшит твой НДФЛ от других (прибыльных) сделок. Если остался в бумагах навечно — придётся возиться с внебиржевой продажей за 1 рубль знакомому.</p>
+      </div>
+      <div class="survival-card">
+        <div class="icon">🔍</div>
+        <h4>Правило смены аудитора</h4>
+        <p>Если компания под Новый год меняет крупного аудитора («Б1») на никому не известное ООО<sub class="ref"><a href="#ref-9">[9]</a></sub> и платит 25% годовых при отрицательном кэш-флоу — беги раньше, чем заблокируют счета.</p>
+      </div>
+      <div class="survival-card">
+        <div class="icon">⛽</div>
+        <h4>Смотри, кому принадлежат заправки</h4>
+        <p>Когда вся сеть АЗС находится в возвратном лизинге у главного кредитора-организатора IPO, акционер и держатель бондов покупает не бетон и колонки, а воздух и обязательства.</p>
+      </div>
+      <div class="survival-card">
+        <div class="icon">🍌</div>
+        <h4>Бойся бананов в Подмосковье</h4>
+        <p>Если топливная компания на пике долговой нагрузки всерьёз обещает выращивать тропические фрукты на 5 гектарах — это не диверсификация, это финальный гудок перед дефолтом.</p>
+      </div>
+    </div>
+
+    <!-- References / Sources (Wikipedia-style) -->
+    <section class="references-box" id="references" aria-labelledby="references-heading">
+      <h2 class="section-title" id="references-heading" style="margin-top: 0; margin-bottom: 16px; font-size: 1.5rem;">Источники и примечания</h2>
+      <ol class="references-list">
+        <li id="ref-1">
+          <a class="ref-link" href="https://www.interfax.ru/business/1129252" target="_blank" rel="noopener noreferrer">Мосбиржа прекратит торги акциями и облигациями «ЕвроТранса» 30 декабря 2026 года</a>
+          <span class="ref-meta">— Интерфакс, 2026.</span>
+        </li>
+        <li id="ref-2">
+          <a class="ref-link" href="https://www.forbes.ru/investicii/572240-sud-vvel-proceduru-nabludenia-protiv-evrotransa-po-isku-sberbanka-o-bankrotstve" target="_blank" rel="noopener noreferrer">Суд ввёл процедуру наблюдения против «ЕвроТранса» по иску Сбербанка о банкротстве</a>
+          <span class="ref-meta">— Forbes, ноябрь 2026 (дело № А41-105936/2026, рассмотрение по существу назначено на май 2027 года).</span>
+        </li>
+        <li id="ref-3">
+          <a class="ref-link" href="https://expert.ru/news/mosbirzha-prekratit-torgi-bumagami-evrotransa-30-dekabrya" target="_blank" rel="noopener noreferrer">Изъятие 57 АЗС «Трасса» лизингодателем («Газпромбанк Лизинг») и прекращение торгов</a>
+          <span class="ref-meta">— Эксперт, 2026.</span>
+        </li>
+        <li id="ref-4">
+          <a class="ref-link" href="https://smart-lab.ru/blog/1206627.php" target="_blank" rel="noopener noreferrer">Инвестиционная программа «ЕвроТранса»: 5 га банановых теплиц и газовая электростанция 138 МВт</a>
+          <span class="ref-meta">— Smart-Lab.</span>
+        </li>
+        <li id="ref-5">
+          <a class="ref-link" href="https://www.interfax.ru/business/1128598" target="_blank" rel="noopener noreferrer">Прокуратура Московской области вступила в дело о банкротстве «ЕвроТранса» из-за долгов по зарплате (167,5 млн ₽)</a>
+          <span class="ref-meta">— Интерфакс, 2026.</span>
+        </li>
+        <li id="ref-6">
+          <a class="ref-link" href="https://www.business-gazeta.ru/article/708942" target="_blank" rel="noopener noreferrer">Требования «Ак Барс Банка» к ПАО «ЕвроТранс» на сумму свыше 2 млрд рублей</a>
+          <span class="ref-meta">— БИЗНЕС Online, 2026.</span>
+        </li>
+        <li id="ref-7">
+          <a class="ref-link" href="https://abn.agency/2026/07/20/fyuel-menedzhment-azs-podalo-zayavlenie-o-sobstvennom-bankrotstve/" target="_blank" rel="noopener noreferrer">Конфликт и многомиллиардные иски с ООО «Фьюел Менеджмент АЗС»</a>
+          <span class="ref-meta">— Агентство Бизнес Новостей (ABN), июль 2026.</span>
+        </li>
+        <li id="ref-8">
+          <a class="ref-link" href="https://www.vedomosti.ru/business/news/2026/11/12/1244835-sud-priznal-obosnovannim" target="_blank" rel="noopener noreferrer">Уголовное дело о хищении топлива при поставках по госконтрактам и арест руководства</a>
+          <span class="ref-meta">— Ведомости, 12.11.2026.</span>
+        </li>
+        <li id="ref-9">
+          <a class="ref-link" href="https://fakinvest.ru/news/167197" target="_blank" rel="noopener noreferrer">Смена аудитора ПАО «ЕвроТранс» (с «Б1» на «Аудит Проф Гарант») и отзыв лицензии у нового аудитора</a>
+          <span class="ref-meta">— FakInvest, 2026.</span>
+        </li>
+        <li id="ref-10">
+          <a class="ref-link" href="https://smart-lab.ru/blog/1356863.php" target="_blank" rel="noopener noreferrer">Отчётность ПАО «ЕвроТранс» за 1П 2026 года: чистый долг 77,1 млрд ₽</a>
+          <span class="ref-meta">— Smart-Lab.</span>
+        </li>
+      </ol>
+    </section>
+
+    <div class="bottom-nav">
+      <a href="https://eutr.uk/" class="btn-ritual">🕯 Вернуться к Алтарю и Стене плача</a>
+    </div>
+
+  </div>
+
+  <footer class="memorial-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        Неофициальная страница сатирических прогнозов на основе открытых данных дела № А41-105936/2026 в
+        <a href="https://kad.arbitr.ru/" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: underline;">Картотеке арбитражных дел</a>
+        и сообщений <a href="https://www.moex.com/" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: underline;">Московской биржи</a> (2023–2026). Не является индивидуальной инвестиционной рекомендацией.
+      </div>
+    </div>
+  </footer>
+
+  <div class="fx-settings-wrap">
+    <div class="fx-popover" id="fx-popover">
+      <label class="fx-toggle-row">
+        <span>Падающие свечи на фоне</span>
+        <input type="checkbox" id="fx-toggle-input" onchange="toggleBackgroundFx(this.checked)">
+      </label>
+    </div>
+    <button class="fx-gear-btn" id="fx-gear-btn" type="button" aria-label="Настройки анимации" onclick="toggleFxPopover()">⚙️</button>
+  </div>
+
+  <script>
+    const rolesData = {
+      bondholder: {
+        title: '😭 Держатель биржевых облигаций и ЦФА (300 000+ человек)',
+        summary: 'Ты в 3-й очереди реестра кредиторов. Перед тобой: расходы на конкурсного управляющего, зарплаты сотрудников (167,5 млн ₽), налоги ФНС и гигантские требования банков и контрагентов на 32,7 млрд ₽. АЗС забрал лизингодатель.',
+        recovery: 'Ожидаемый возврат: 0% – 0,5%',
+        bars: [
+          { label: 'Шанс получить купоны', pct: 0, color: '#ff334b', val: '0,00%' },
+          { label: 'Шанс вернуть тело долга', pct: 2, color: '#ff9d2e', val: '~0,02%' },
+          { label: 'Прирост финансовой мудрости', pct: 100, color: '#38c172', val: '100%' }
+        ]
+      },
+      shareholder: {
+        title: '🤡 Акционер («усреднял по 10 ₽ и по 6 ₽ до талого»)',
+        summary: 'Акционеры при банкротстве получают деньги последними — только после того, как на 100% расплатятся со всеми кредиторами по 77 млрд ₽ долга. То есть никогда. Плюс 61% акций мажоритариев под арестом.',
+        recovery: 'Ожидаемый возврат: 0,00 ₽ (вечный памятник в приложении брокера)',
+        bars: [
+          { label: 'Дивиденды 2027–2030', pct: 0, color: '#ff334b', val: '0,00 ₽' },
+          { label: 'Цена на внебирже (ОТС)', pct: 1, color: '#ff9d2e', val: '0,01 ₽' },
+          { label: 'Иммунитет к блогерам', pct: 100, color: '#38c172', val: '100%' }
+        ]
+      },
+      employee: {
+        title: '👷 Бывший сотрудник АЗС «Трасса» (1 400 человек в простое)',
+        summary: 'Прокуратура Московской области уже вступила в дело о банкротстве с требованием взыскать 167,5 млн ₽ долга по зарплате. Зарплатные долги относятся ко 2-й очереди — шансы получить выплаты здесь значительно выше, чем у инвесторов.',
+        recovery: 'Ожидаемый возврат: высокий (приоритет прокуратуры и 2-я очередь)',
+        bars: [
+          { label: 'Шанс взыскать зарплату', pct: 78, color: '#38c172', val: 'Высокий' },
+          { label: 'Скорость выплаты', pct: 35, color: '#ff9d2e', val: 'Через суды' },
+          { label: 'Желание работать в «Трассе»', pct: 0, color: '#ff334b', val: '0%' }
+        ]
+      },
+      gpb: {
+        title: '🏦 АО «Газпромбанк Лизинг» (собственник АЗС)',
+        summary: 'Самая комфортная позиция: все 57 АЗС юридически принадлежали лизингодателю с 2022 года. Имущество изъято и изолировано от конкурсной массы, его можно продать нефтяникам, а не делить с держателями бондов.',
+        recovery: 'Ожидаемый возврат: близко к 100% за счёт реальных активов',
+        bars: [
+          { label: 'Контроль над 57 АЗС', pct: 100, color: '#38c172', val: '100%' },
+          { label: 'Потери от банкротства ЕТ', pct: 15, color: '#ff9d2e', val: 'Минимальные' },
+          { label: 'Сочувствие к рознице', pct: 0, color: '#ff334b', val: '0%' }
+        ]
+      }
+    };
+
+    function selectRole(roleKey, btnEl) {
+      document.querySelectorAll('.btn-role').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const data = rolesData[roleKey];
+      const container = document.getElementById('queue-result');
+      const barsHtml = data.bars.map(b => `
+        <div class="q-row">
+          <div>${b.label}</div>
+          <div class="q-bar-bg">
+            <div class="q-bar-fill" style="width: ${b.pct}%; background: ${b.color};"></div>
+          </div>
+          <div class="q-val" style="color: ${b.color};">${b.val}</div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 8px;">${data.title}</h3>
+        <p style="color: #b5b5c5; font-size: 0.94rem; margin-bottom: 12px;">${data.summary}</p>
+        <div style="color: var(--gold-bright); font-weight: 700; font-size: 0.92rem; margin-bottom: 12px;">${data.recovery}</div>
+        <div class="queue-bars">${barsHtml}</div>
+      `;
+    }
+
+    selectRole('bondholder');
+
+    // Falling red candles / ash particles (respects reduced-motion, visibility & user toggle)
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    const fxToggleInput = document.getElementById('fx-toggle-input');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let fxEnabled = !prefersReducedMotion;
+    try {
+      const savedFx = localStorage.getItem('eutr_fx_enabled');
+      if (savedFx !== null) fxEnabled = savedFx === '1';
+    } catch (e) {}
+    if (fxToggleInput) fxToggleInput.checked = fxEnabled;
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let rafId = null;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    class Particle {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * height;
+      }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = -20;
+        this.speed = 0.6 + Math.random() * 1.1;
+        this.size = 3 + Math.random() * 4;
+        this.opacity = 0.15 + Math.random() * 0.3;
+        this.isCandle = Math.random() > 0.45;
+      }
+      update() {
+        this.y += this.speed;
+        if (this.y > height + 20) this.reset();
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        if (this.isCandle) {
+          ctx.fillStyle = '#ff334b';
+          ctx.fillRect(this.x, this.y, 4, this.size * 2.5);
+          ctx.fillRect(this.x + 1.5, this.y - 4, 1, this.size * 2.5 + 8);
+        } else {
+          ctx.fillStyle = '#d4af37';
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    const particles = Array.from({ length: 30 }, () => new Particle());
+    function animate() {
+      if (!fxEnabled || document.hidden) { rafId = null; return; }
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      rafId = requestAnimationFrame(animate);
+    }
+    function startOrStopFX() {
+      if (fxEnabled && !document.hidden) {
+        if (!rafId) animate();
+      } else {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (!fxEnabled) ctx.clearRect(0, 0, width, height);
+      }
+    }
+    function toggleFxPopover() {
+      const pop = document.getElementById('fx-popover');
+      if (pop) pop.classList.toggle('open');
+    }
+    function toggleBackgroundFx(enabled) {
+      fxEnabled = Boolean(enabled);
+      try { localStorage.setItem('eutr_fx_enabled', fxEnabled ? '1' : '0'); } catch (e) {}
+      startOrStopFX();
+    }
+    document.addEventListener('visibilitychange', startOrStopFX);
+    startOrStopFX();
+
+    // --- Live Price & IPO Drawdown via Cloudflare Worker ---
+    const IPO_PRICE = 250;
+    // Если не настраиваешь Worker Route (eutr.uk/api/price*), вставь сюда URL вида https://eutr-price.<твой-ник>.workers.dev
+    const PRICE_API_URL = '/api/price';
+    let currentSharePrice = 5.55;
+
+    function updateTopTickerPrice(price, isLive) {
+      currentSharePrice = price;
+      const drawdownPct = ((price - IPO_PRICE) / IPO_PRICE) * 100;
+      const pctText = (drawdownPct >= 0 ? '+' : '') + drawdownPct.toFixed(2) + '%';
+      const el = document.getElementById('moex-top-price');
+      if (el) el.textContent = `${isLive ? '' : '~'}${price.toFixed(2)} ₽ (${pctText})`;
+    }
+
+    async function fetchMoexPrice() {
+      try {
+        const c = new AbortController();
+        const tid = setTimeout(() => c.abort(), 4500);
+        const r = await fetch(PRICE_API_URL, { signal: c.signal, cache: 'no-store' });
+        clearTimeout(tid);
+        if (r.ok) {
+          const d = await r.json();
+          if (d && typeof d.price === 'number' && !Number.isNaN(d.price) && d.price > 0) {
+            updateTopTickerPrice(d.price, true);
+            return;
+          }
+        }
+      } catch (e) {}
+      updateTopTickerPrice(currentSharePrice, false);
+    }
+
+    fetchMoexPrice();
+    setInterval(fetchMoexPrice, 60000);
+  </script>
+</body>
+</html>
